@@ -31,7 +31,7 @@ Python 3.10 or newer, no dependencies. From PyPI:
 
 ```bash
 pip install sigilpack
-sigilpack --version
+sigilpack version
 ```
 
 The package carries the entries, so an installed copy needs no source tree beside it. To work on sigilpack itself, a checkout runs the same command without installing anything (`python3 -m sigilpack doctor`), and `pip install -e .` gives you the `sigilpack` command with the source beside it. Every release is published by a tag push through PyPI Trusted Publishing, with no token stored anywhere.
