@@ -11,7 +11,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import core
+from . import core, validate
 
 MANIFEST = ".sigilpack-install.json"
 
@@ -404,8 +404,22 @@ def cmd_doctor(args, skills, cwd, home):
     print("")
     print("what sigilpack will touch: only <install path>/<entry>/ and the manifest beside it")
     print("what it will not touch: host settings, AGENTS.md, CLAUDE.md, plugin manifests, anything else")
+
+    contradictions = validate.Report()
+    for skill in skills:
+        validate.check_body_contract(skill, contradictions)
+    if contradictions.failures:
+        print("")
+        print("entries whose body contradicts their own contract:")
+        for (scope, name), row in sorted(contradictions.rows.items()):
+            for msg in row["fail"]:
+                print(f"  {scope} {name}: {msg}")
+
     if problems:
         print(f"\n{problems} of {len(skills)} entries cannot run on this machine as things stand")
+    if contradictions.failures:
+        print(f"\n{contradictions.failures} body line(s) instruct what the contract does not declare")
+    if problems or contradictions.failures:
         return 1
-    print(f"\nevery one of the {len(skills)} entries can run here")
+    print(f"\nevery one of the {len(skills)} entries can run here, and none of them contradicts its contract")
     return 0

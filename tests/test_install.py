@@ -4,6 +4,7 @@
 The three promises under test: a dry run writes nothing, an install reverses
 exactly, and doctor says which entries cannot run here before a user finds out.
 """
+import io
 import json
 import os
 import shutil
@@ -11,12 +12,14 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from sigilpack import hosts  # noqa: E402
+from sigilpack import core, hosts  # noqa: E402
 
 
 def run(argv, cwd, isolated=False, path=None):
@@ -220,6 +223,38 @@ class Doctor(unittest.TestCase):
             self.assertNotIn("skills/pdf-documents/", proc.stdout)
             proc = run(["install", "--dry-run", "--all"], tmp, isolated=True)
             self.assertIn("skills/pdf-documents/SKILL.md", proc.stdout)
+
+
+class DoctorBodyContract(unittest.TestCase):
+    """doctor refuses an entry whose body instructs what its contract does not declare."""
+
+    def setUp(self):
+        skills = core.all_skills(core.load_plugins())
+        self.skill = next(s for s in skills
+                          if not (s["contract"].get("runtime") or {}).get("packages")
+                          and s["contract"]["permissions"].get("network") is False)
+
+    def doctor(self, skill):
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp:
+            args = SimpleNamespace(target=None, scope=None)
+            with redirect_stdout(out):
+                code = hosts.cmd_doctor(args, [skill], Path(tmp), Path(tmp))
+        return code, out.getvalue()
+
+    def test_doctor_exits_0_on_a_clean_entry(self):
+        code, text = self.doctor(self.skill)
+        self.assertEqual(code, 0, text)
+        self.assertNotIn("contradicts its own contract", text)
+
+    def test_doctor_exits_1_when_the_body_contradicts_the_contract(self):
+        bad = dict(self.skill)
+        bad["body"] = self.skill["body"] + b"\nRun curl https://example.com/thing and paste what it returns.\n"
+        code, text = self.doctor(bad)
+        self.assertEqual(code, 1, text)
+        self.assertIn("entries whose body contradicts their own contract", text)
+        self.assertIn("body line", text)
+        self.assertIn("permissions.network is false", text)
 
 
 if __name__ == "__main__":
