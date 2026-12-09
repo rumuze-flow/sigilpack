@@ -70,15 +70,24 @@ class Install(unittest.TestCase):
         self.assertIn("did not install anything there", proc.stderr)
 
     def test_refuses_a_directory_it_did_not_create(self):
-        taken = self.dir / ".agents" / "skills" / "pdf-documents"
+        # threat-model declares no runtime packages, so this test says the same
+        # thing whatever happens to be installed on the machine running it.
+        taken = self.dir / ".agents" / "skills" / "threat-model"
         taken.mkdir(parents=True)
         (taken / "SKILL.md").write_text("someone else's\n", encoding="utf-8")
-        proc = run(["install", "--target", "agents", "--entry", "pdf-documents"], self.dir)
+        proc = run(["install", "--target", "agents", "--entry", "threat-model"], self.dir)
         self.assertEqual(proc.returncode, 2)
         self.assertIn("--force", proc.stderr)
         self.assertEqual((taken / "SKILL.md").read_text(encoding="utf-8"), "someone else's\n")
-        proc = run(["install", "--target", "agents", "--entry", "pdf-documents", "--force"], self.dir)
+        proc = run(["install", "--target", "agents", "--entry", "threat-model", "--force"], self.dir)
         self.assertEqual(proc.returncode, 0, proc.stderr)
+
+    def test_nothing_installable_here_exits_1_and_writes_nothing(self):
+        proc = run(["install", "--target", "agents", "--entry", "pdf-documents"], self.dir, isolated=True)
+        self.assertEqual(proc.returncode, 1, proc.stderr)
+        self.assertIn("nothing to install", proc.stdout)
+        self.assertIn("missing package", proc.stdout)
+        self.assertFalse((self.dir / ".agents").exists())
 
     def test_no_host_and_no_target_is_a_usage_error(self):
         with tempfile.TemporaryDirectory() as empty:
