@@ -1,0 +1,21 @@
+<div class="wrap">
+  <section class="hero">
+    <p class="eyebrow">{{hero_kicker}}</p>
+    <h1>{{hero_title}}</h1>
+    <p class="lede">{{hero_lede}}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{base}}/releases/{{latest_tag}}/">Release notes</a>
+      <a class="btn" href="{{repo}}">Source on GitHub</a>
+    </div>
+    <p class="hero-meta">Current version <strong>{{latest_version}}</strong> · <a href="{{pypi}}">PyPI</a> · <a href="{{repo}}">GitHub</a> · {{license}}</p>
+    <dl class="stats">
+      <div class="stat"><dt>Entries</dt><dd>{{entries}}<small>2 core, 12 security</small></dd></div>
+      <div class="stat"><dt>Host targets</dt><dd>{{targets}}<small>from one source tree</small></dd></div>
+      <div class="stat"><dt>Skill catalog</dt><dd>{{tokens_min}}–{{tokens_max}}<small>tokens for the whole library</small></dd></div>
+      <div class="stat"><dt>Dependencies</dt><dd>0<small>Python {{python_floor}} or newer</small></dd></div>
+    </dl>
+  </section>
+  <div class="sections">
+{{sections}}
+  </div>
+</div>

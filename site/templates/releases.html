@@ -1,0 +1,14 @@
+<div class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Releases</p>
+    <h1>Every release, with an article built from its tag</h1>
+    <p class="lede">{{release_count_word}} so far. Each article below is generated at build time from the git tag: the changelog section at that tag, the commits in the range, and the cost numbers computed from that tree. Nothing on these pages is typed by hand, so the next tag publishes its own article. {{unreleased}} commits have landed since {{latest_tag}} and are not in a release yet.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{base}}/feed.xml">Atom feed</a>
+      <a class="btn" href="{{base}}/releases.json">releases.json</a>
+    </div>
+  </section>
+  <ul class="release-list">
+{{items}}
+  </ul>
+</div>
