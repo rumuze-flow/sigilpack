@@ -1,0 +1,32 @@
+{
+  "name": "hello-skill",
+  "description": "Writes one greeting file and reads it back. Use when you want a working example of the entry shape in this repository; do not use it for real work.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "status": "draft",
+  "owner": "rumuze",
+  "targets": ["claude-code", "codex", "antigravity", "gemini-cli", "agents"],
+  "runtime": {
+    "interpreter": "python3",
+    "packages": [],
+    "system": [],
+    "network": false,
+    "notes": "Standard library only; nothing to install."
+  },
+  "permissions": {
+    "filesystem": "read-write",
+    "network": false,
+    "exec": ["python3 scripts/hello.py"],
+    "credentials": [],
+    "justification": ""
+  },
+  "references": [],
+  "check": "python3 scripts/selftest.py",
+  "measurement": {
+    "status": "unmeasured",
+    "method": "One task run twice with and without the entry, comparing tool calls and corrections.",
+    "with": "",
+    "without": "",
+    "date": ""
+  }
+}

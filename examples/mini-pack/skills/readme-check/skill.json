@@ -1,0 +1,32 @@
+{
+  "name": "readme-check",
+  "description": "Checks a README for the sections a stranger needs before the first command. Use when a repository is about to be shared; not for judging the writing.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "status": "draft",
+  "owner": "rumuze",
+  "targets": ["claude-code", "codex", "antigravity", "gemini-cli", "agents"],
+  "runtime": {
+    "interpreter": "python3",
+    "packages": [],
+    "system": [],
+    "network": false,
+    "notes": "Standard library only; nothing to install."
+  },
+  "permissions": {
+    "filesystem": "read",
+    "network": false,
+    "exec": ["scripts/readme_check.py"],
+    "credentials": [],
+    "justification": ""
+  },
+  "references": [],
+  "check": "python3 ../../check_examples.py readme-check",
+  "measurement": {
+    "status": "unmeasured",
+    "method": "Ten READMEs checked with and without the entry, comparing the sections a reviewer missed.",
+    "with": "",
+    "without": "",
+    "date": ""
+  }
+}

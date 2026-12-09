@@ -1,0 +1,32 @@
+{
+  "name": "mini-pack",
+  "version": "0.1.0",
+  "description": "Two small skills that show the plugin shape: one drafts a changelog line, one checks a README for the sections a reader needs. Use it as a template for a pack of your own.",
+  "license": "Apache-2.0",
+  "status": "draft",
+  "owner": "rumuze",
+  "targets": ["claude-code", "codex", "antigravity", "gemini-cli", "agents"],
+  "skills": ["changelog-entry", "readme-check"],
+  "permissions": {
+    "filesystem": "read",
+    "network": false,
+    "exec": ["scripts/changelog_line.py", "scripts/readme_check.py"],
+    "credentials": [],
+    "justification": ""
+  },
+  "check": "python3 check_examples.py",
+  "basis": [
+    {
+      "standard": "Keep a Changelog",
+      "version": "1.1.0",
+      "url": "https://keepachangelog.com/en/1.1.0/",
+      "read": "2026-12-09"
+    },
+    {
+      "standard": "CommonMark",
+      "version": "0.31.2",
+      "url": "https://spec.commonmark.org/0.31.2/",
+      "read": "2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "changelog-entry",
+  "description": "Turns one change into a changelog line in Keep a Changelog form. Use when a commit needs a line under Added, Changed, Deprecated, Removed, Fixed or Security; not for writing release notes.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "status": "draft",
+  "owner": "rumuze",
+  "targets": ["claude-code", "codex", "antigravity", "gemini-cli", "agents"],
+  "runtime": {
+    "interpreter": "python3",
+    "packages": [],
+    "system": [],
+    "network": false,
+    "notes": "Standard library only; nothing to install."
+  },
+  "permissions": {
+    "filesystem": "read",
+    "network": false,
+    "exec": ["scripts/changelog_line.py"],
+    "credentials": [],
+    "justification": ""
+  },
+  "references": [],
+  "check": "python3 ../../check_examples.py changelog-entry",
+  "measurement": {
+    "status": "unmeasured",
+    "method": "Five commit messages turned into changelog lines with and without the entry, comparing corrections.",
+    "with": "",
+    "without": "",
+    "date": ""
+  }
+}
