@@ -85,6 +85,12 @@ Every item is a question a reviewer answers from the diff, not from the descript
 
 The templates in `.github/ISSUE_TEMPLATE/` ask for the command, the output and the version, because a report without those is a round trip. The pull request template lists the checks, and a pull request that skips one says why. `CODE_OF_CONDUCT.md` covers how people treat each other here; it is short and it is enforced.
 
+Three labels carry the parts of the repository, so an issue list says at a glance what is being
+reported: `entry` for a skill, a pack or the measurement behind it, `cli` for a command, a flag
+or an exit code, and `ci` for the workflow, the wheel or the release. The GitHub defaults
+(`bug`, `enhancement`, `documentation`, `good first issue`, `help wanted`, `question`) work as
+they usually do, and the two templates set `bug` and `enhancement` themselves.
+
 ## What CI runs
 
 Every push runs `.github/workflows/validate.yml`:
