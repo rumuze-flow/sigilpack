@@ -10,6 +10,8 @@ A skill library is cheap to write and expensive to get wrong: a skill the host n
 
 Made by [rumuze](https://rumuze.com). The tool is sigilpack; the brand is rumuze. Apache-2.0.
 
+The website is generated from this repository and deployed from it: <https://rumuze-flow.github.io/sigilpack>. Every release gets its own article, built from the tag rather than written by hand. How that works: [`docs/site.md`](docs/site.md).
+
 ## What it is
 
 Fourteen entries (two core skills and a twelve-skill security pack) in one source format, a CLI that emits them for five hosts, a validator that checks the source, the plugin layer and every emitted artefact, and an installer that puts them where a host reads them. Every entry declares what it needs and what it may touch. Nothing claims a benefit it has not measured.
@@ -127,6 +129,7 @@ Every flag, every exit code, and what each doctor check verifies: [`docs/cli.md`
 | [`dist/`](dist/) | generated for five hosts, never edited |
 | [`protocols/`](protocols/), [`runs/`](runs/) | the study run on other people's skills, and one record per study |
 | [`docs/measurements.md`](docs/measurements.md) | the computed numbers, written by `sigilpack measure` |
+| [`site/`](site/) | the website generator, its templates, its content and its checks |
 
 ## Contributing, security, licence
 

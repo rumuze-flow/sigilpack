@@ -26,6 +26,7 @@ Everything in this repository that is prose, in the order a reader needs it. `si
 | [`verification.md`](verification.md) | per target, which document the format was checked against, what nobody has watched happen, and how to produce the transcript we could not |
 | [`decisions.md`](decisions.md) | the decisions that shaped the repo, with their dates, and which ones are still open |
 | [`releasing.md`](releasing.md) | the release checklist, what a release contains, and what it does not contain yet |
+| [`site.md`](site.md) | how the website is generated from the tags and the tree, and what its checks cover |
 
 ## Outside this directory
 
