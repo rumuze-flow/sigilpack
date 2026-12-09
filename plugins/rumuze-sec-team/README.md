@@ -36,24 +36,30 @@ python3 -m sigilpack emit
 
 ## What it costs, measured
 
-Every number below is measured from the files by `check_pack.py`, not typed. Descriptions are 179 to 291 characters; bodies are 39 to 45 lines; references are 31 to 54 lines.
+`check_pack.py` recomputes this block from the files on every check and fails when it drifts, so no number here is typed by hand. Regenerate it with `python3 check_pack.py --print-cost`.
 
-| Skill | Description | Body | ~Tokens | Reference |
+<!-- cost:start -->
+12 skills. Descriptions run 179 to 291 characters; bodies run 39 to 45 lines. A body costs 945 to 1087 tokens at 4 characters per token, and its description adds at most 73 more: that is what a host holds once the entry activates.
+
+| Skill | Description | Body | Tokens (/4) | Reference |
 | --- | --- | --- | --- | --- |
-| `ai-agent-security` | 217 chars | 42 lines | ~1175 | yes, 39 lines |
-| `api-security` | 191 chars | 40 lines | ~1000 | none |
-| `appsec-verify` | 206 chars | 39 lines | ~950 | yes, 51 lines |
-| `cloud-iac` | 210 chars | 40 lines | ~1075 | none |
-| `detection-logging` | 179 chars | 39 lines | ~975 | none |
-| `incident-response` | 183 chars | 44 lines | ~1025 | yes, 44 lines |
-| `secure-code-review` | 181 chars | 39 lines | ~1075 | yes, 54 lines |
-| `secure-sdlc` | 291 chars | 41 lines | ~925 | yes, 31 lines |
-| `supply-chain` | 204 chars | 45 lines | ~1075 | yes, 31 lines |
-| `threat-model` | 200 chars | 41 lines | ~1000 | yes, 49 lines |
-| `vuln-triage` | 196 chars | 43 lines | ~1025 | none |
-| `web-pentest` | 185 chars | 42 lines | ~1025 | yes, 50 lines |
+| `ai-agent-security` | 217 chars | 42 lines | 1087 | yes, 39 lines |
+| `api-security` | 191 chars | 40 lines | 989 | none |
+| `appsec-verify` | 206 chars | 39 lines | 945 | yes, 51 lines |
+| `cloud-iac` | 210 chars | 40 lines | 1080 | none |
+| `detection-logging` | 179 chars | 39 lines | 968 | none |
+| `incident-response` | 183 chars | 44 lines | 1022 | yes, 44 lines |
+| `secure-code-review` | 181 chars | 39 lines | 1084 | yes, 54 lines |
+| `secure-sdlc` | 291 chars | 41 lines | 953 | yes, 31 lines |
+| `supply-chain` | 204 chars | 45 lines | 1085 | yes, 31 lines |
+| `threat-model` | 200 chars | 41 lines | 1005 | yes, 49 lines |
+| `vuln-triage` | 196 chars | 43 lines | 1024 | none |
+| `web-pentest` | 185 chars | 42 lines | 1017 | yes, 50 lines |
 
-Twelve skills, 495 body lines, seven references, about 711 tokens to know the whole team by name and description. One specialist costs about 1,000 tokens to activate, and at most 550 more if it opens its reference. Nothing loads the team, and no skill loads another skill's depth.
+8 of the 12 carry a reference: 31 to 54 lines, 556 to 969 tokens more if a reader opens it. No host opens one at load, so that cost is paid by choice.
+<!-- cost:end -->
+
+The whole team's name-and-description catalog, which a host lists before anything activates, is printed per target by `sigilpack measure`, with the cut each host applies. Nothing loads the team, and no skill loads another skill's depth.
 
 We do not claim this is cheaper than a shorter pack. A December 2026 market study measured skills shortened by up to 54 percent and found cost per task at or above the original, so the claim here is about surviving the catalog cut and about round-trips, not about size. No entry in this pack has a with/without measurement yet, and every one says `unmeasured` in its contract until it does.
 
