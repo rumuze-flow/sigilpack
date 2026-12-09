@@ -95,11 +95,12 @@ Every push runs `.github/workflows/validate.yml`:
 4. `python3 -m sigilpack measure --check`, the numbers page matches the tree.
 5. `python3 -m sigilpack bench plan`, the task set covers every entry.
 6. The bench exits 77 and names the variable when no API key is set, so a pass rate cannot be invented.
-7. `python3 -m unittest discover -s tests`, every tool fails the way it says it fails.
-8. `bash examples/run.sh`, both examples end to end against a scratch tree.
-9. `pip install -e .`, then the console script runs `version`, `validate`, `measure --check` and `list`.
-10. `python3 -m sigilpack test`, every skill and plugin check.
-11. A wheel builds, its filename carries the version in `sigilpack/core.py`, it ships `sigilpack/tree/`, `sigilpack list` works with no checkout, `install --dry-run` names the files it would write, and `emit` exits 2.
+7. The packages the entries declare are installed first, so `doctor`'s promise that it names everything that cannot run is tested here and not skipped.
+8. `python3 -m unittest discover -s tests`, every tool fails the way it says it fails.
+9. `bash examples/run.sh`, both examples end to end against a scratch tree.
+10. `pip install -e .`, then the console script runs `version`, `validate`, `measure --check` and `list`.
+11. `python3 -m sigilpack test`, every skill and plugin check.
+12. A wheel builds, its filename carries the version in `sigilpack/core.py`, it ships `sigilpack/tree/`, `sigilpack list` works with no checkout, `install --dry-run` names the files it would write, and `emit` exits 2.
 
 Run the same list locally before you push. `python3 -m sigilpack validate` and `python3 -m sigilpack test` catch most of it in under two seconds.
 
