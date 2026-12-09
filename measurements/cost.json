@@ -1,6 +1,6 @@
 {
   "project": "sigilpack",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "units": {
     "chars": "UTF-8 characters of the emitted text",
     "bytes": "bytes on disk",

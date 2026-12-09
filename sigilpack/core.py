@@ -56,7 +56,7 @@ SKILLS = ROOT / "skills"
 PLUGINS = ROOT / "plugins"
 
 PROJECT = json.loads((ROOT / "project.json").read_text(encoding="utf-8"))
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 TARGETS = ("claude-code", "codex", "antigravity", "gemini-cli", "agents")
 PORTABLE_FIELDS = ("name", "description", "license", "compatibility", "metadata", "allowed-tools")

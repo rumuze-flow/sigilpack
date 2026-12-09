@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Nothing yet.
 
+## [0.1.1] - 2026-12-09
+
+A copy fix and a description fix. No format, no command and no emitted shape changed.
+
+### Fixed
+
+- The landing page described `install` as skipping any entry whose declared packages are missing. It skips an entry
+  missing a **required** package, and prints the reason with the `pip install` line. An entry whose only missing pieces
+  are optional still installs and prints one note naming what it runs without: the PDF entry without poppler or
+  tesseract installs, and everything except OCR works. `docs/cli.md` already said this; the site card did not.
+- The 0.1.0 package description was written before the upload and said so: that `pip install sigilpack` would become
+  the path "once the 0.1.0 upload to PyPI lands", and that the upload "needs an owner token and has not happened yet".
+  That text shipped inside 0.1.0's own metadata, where it cannot be edited. The README on `main` was already correct,
+  and this release carries it: `pip install sigilpack` is the whole install, and every release is published by a tag
+  push through PyPI Trusted Publishing, with no token in the repository, in CI or on any machine.
+
 ## [0.1.0] - 2026-12-09
 
 The first public release. Fourteen entries, five emit targets, a plugin layer, and a CLI that installs them into a host and tells you what is missing.
