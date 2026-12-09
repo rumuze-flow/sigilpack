@@ -14,6 +14,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from sigilpack import hosts  # noqa: E402
 
 
 def run(argv, cwd, isolated=False, path=None):
@@ -36,6 +39,21 @@ def pypdf_available():
 def pdf_entry_can_run():
     """pypdf and the two binaries the pdf entry declares, all of them here."""
     return pypdf_available() and all(shutil.which(b) for b in ("pdftoppm", "tesseract"))
+
+
+def declared_packages_available():
+    """The three packages pdf-documents declares as required."""
+    return all(subprocess.run([sys.executable, "-c", f"import {m}"],
+                              capture_output=True).returncode == 0
+               for m in ("pypdf", "pdfplumber", "reportlab"))
+
+
+def interpreter_only_path(where):
+    """A directory holding nothing but python3, to run without the declared binaries."""
+    bindir = Path(where) / "bin"
+    bindir.mkdir()
+    (bindir / "python3").symlink_to(shutil.which("python3") or sys.executable)
+    return str(bindir)
 
 
 class Install(unittest.TestCase):
@@ -97,6 +115,20 @@ class Install(unittest.TestCase):
         self.assertIn("missing package", proc.stdout)
         self.assertFalse((self.dir / ".agents").exists())
 
+    @unittest.skipUnless(declared_packages_available(), "pdf-documents needs pypdf, pdfplumber and reportlab")
+    def test_an_optional_binary_does_not_skip_the_entry(self):
+        # poppler and tesseract are declared optional, so their absence costs a
+        # note and never the entry itself.
+        path = interpreter_only_path(self.dir)
+        proc = run(["install", "--target", "agents", "--entry", "pdf-documents"], self.dir, path=path)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("installed 1 entries", proc.stdout)
+        self.assertIn("note  pdf-documents:", proc.stdout)
+        self.assertIn("pdftoppm", proc.stdout)
+        self.assertIn("tesseract", proc.stdout)
+        self.assertIn("reduced form", proc.stdout)
+        self.assertTrue((self.dir / ".agents" / "skills" / "pdf-documents" / "SKILL.md").is_file())
+
     def test_no_host_and_no_target_is_a_usage_error(self):
         with tempfile.TemporaryDirectory() as empty:
             proc = run(["install"], empty)
@@ -109,6 +141,35 @@ class Install(unittest.TestCase):
         proc = run(["install", "--dir", str(dest), "--entry", "threat-model"], self.dir)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertTrue((dest / "threat-model" / "SKILL.md").is_file())
+
+
+class RuntimeProbe(unittest.TestCase):
+    """Required dependencies decide whether an entry runs; optional ones never do."""
+
+    def contract(self, **runtime):
+        base = {"interpreter": "python3", "packages": [], "system": [], "network": False,
+                "notes": "a note long enough to pass the validator"}
+        base.update(runtime)
+        return {"runtime": base}
+
+    def test_a_required_binary_and_an_optional_one_are_reported_separately(self):
+        packages, binaries, optional = hosts.probe_runtime(
+            self.contract(system=["definitely-not-here (required-tool)"],
+                          optional={"system": ["also-not-here (optional-tool)"]}))
+        self.assertEqual(packages, [])
+        self.assertEqual(binaries, ["required-tool"])
+        self.assertEqual(optional, ["optional-tool"])
+
+    def test_a_required_package_and_an_optional_one_are_reported_separately(self):
+        packages, binaries, optional = hosts.probe_runtime(
+            self.contract(packages=["definitely-not-a-module>=1"],
+                          optional={"packages": ["nor-this-one"]}))
+        self.assertEqual(packages, ["definitely-not-a-module>=1"])
+        self.assertEqual(binaries, [])
+        self.assertEqual(optional, ["nor_this_one"])
+
+    def test_nothing_declared_means_nothing_missing(self):
+        self.assertEqual(hosts.probe_runtime(self.contract()), ([], [], []))
 
 
 class Doctor(unittest.TestCase):
@@ -129,20 +190,26 @@ class Doctor(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn("every one of the", proc.stdout)
 
-    def test_doctor_names_a_missing_binary(self):
-        # A PATH holding nothing but the interpreter: the binaries the entries
-        # declare are all gone, whatever this machine happens to have.
+    @unittest.skipUnless(declared_packages_available(), "pdf-documents needs pypdf, pdfplumber and reportlab")
+    def test_doctor_keeps_an_optional_dependency_in_the_yes_column(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / ".claude").mkdir()
-            bindir = Path(tmp) / "bin"
-            bindir.mkdir()
-            interpreter = shutil.which("python3") or sys.executable
-            (bindir / "python3").symlink_to(interpreter)
-            proc = run(["doctor"], tmp, path=str(bindir))
-        self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
-        self.assertIn("missing binary pdftoppm", proc.stdout)
-        self.assertIn("cannot run on this machine", proc.stdout)
+            proc = run(["doctor"], tmp, path=interpreter_only_path(tmp))
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        row = next(line for line in proc.stdout.splitlines() if line.startswith("pdf-documents"))
+        self.assertIn("yes", row)
+        self.assertIn("missing optional", row)
+        self.assertIn("pdftoppm", row)
+
+    def test_doctor_exit_code_agrees_with_its_table(self):
+        # Whatever this machine has, doctor exits 1 only when a row says no.
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / ".claude").mkdir()
+            proc = run(["doctor"], tmp)
         self.assertNotIn("Traceback", proc.stderr)
+        rows = [line for line in proc.stdout.splitlines() if line.startswith("pdf-documents")]
+        self.assertEqual(len(rows), 1, proc.stdout)
+        self.assertEqual(proc.returncode, 1 if " no " in rows[0] else 0, proc.stdout)
 
     def test_install_skips_what_cannot_run_and_all_overrides_it(self):
         with tempfile.TemporaryDirectory() as tmp:
