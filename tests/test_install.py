@@ -6,6 +6,7 @@ exactly, and doctor says which entries cannot run here before a user finds out.
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -15,10 +16,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def run(argv, cwd, isolated=False):
+def run(argv, cwd, isolated=False, path=None):
     env = dict(os.environ)
     env["PYTHONPATH"] = str(ROOT)
     env.pop("SIGILPACK_ROOT", None)
+    if path is not None:
+        env["PATH"] = path
     command = [sys.executable]
     if isolated:
         command.append("-S")  # an interpreter with no site-packages: declared packages look missing
@@ -28,6 +31,11 @@ def run(argv, cwd, isolated=False):
 
 def pypdf_available():
     return subprocess.run([sys.executable, "-c", "import pypdf"], capture_output=True).returncode == 0
+
+
+def pdf_entry_can_run():
+    """pypdf and the two binaries the pdf entry declares, all of them here."""
+    return pypdf_available() and all(shutil.which(b) for b in ("pdftoppm", "tesseract"))
 
 
 class Install(unittest.TestCase):
@@ -113,13 +121,28 @@ class Doctor(unittest.TestCase):
         self.assertIn("pip install", proc.stdout)
         self.assertNotIn("Traceback", proc.stderr)
 
-    @unittest.skipUnless(pypdf_available(), "pypdf is not installed here")
+    @unittest.skipUnless(pdf_entry_can_run(), "the pdf entry needs pypdf, pdftoppm and tesseract")
     def test_doctor_exits_0_when_every_entry_can_run(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / ".claude").mkdir()
             proc = run(["doctor"], tmp)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn("every one of the", proc.stdout)
+
+    def test_doctor_names_a_missing_binary(self):
+        # A PATH holding nothing but the interpreter: the binaries the entries
+        # declare are all gone, whatever this machine happens to have.
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / ".claude").mkdir()
+            bindir = Path(tmp) / "bin"
+            bindir.mkdir()
+            interpreter = shutil.which("python3") or sys.executable
+            (bindir / "python3").symlink_to(interpreter)
+            proc = run(["doctor"], tmp, path=str(bindir))
+        self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+        self.assertIn("missing binary pdftoppm", proc.stdout)
+        self.assertIn("cannot run on this machine", proc.stdout)
+        self.assertNotIn("Traceback", proc.stderr)
 
     def test_install_skips_what_cannot_run_and_all_overrides_it(self):
         with tempfile.TemporaryDirectory() as tmp:
