@@ -27,15 +27,14 @@ used.
 
 ## Install
 
-Python 3.10 or newer, no dependencies. From a checkout, with nothing to install:
+Python 3.10 or newer, no dependencies. From PyPI:
 
 ```bash
-git clone https://github.com/rumuze-flow/sigilpack
-cd sigilpack
-python3 -m sigilpack doctor
+pip install sigilpack
+sigilpack --version
 ```
 
-0.1.0 is on PyPI, so `pip install sigilpack` is the whole install. The package carries the entries, so an installed copy needs no tree. From a checkout instead, `pip install -e .` gives you the same command with the source beside it. Every release is published by a tag push through PyPI Trusted Publishing, with no token stored anywhere.
+The package carries the entries, so an installed copy needs no source tree beside it. To work on sigilpack itself, a checkout runs the same command without installing anything (`python3 -m sigilpack doctor`), and `pip install -e .` gives you the `sigilpack` command with the source beside it. Every release is published by a tag push through PyPI Trusted Publishing, with no token stored anywhere.
 
 ## Quickstart
 
