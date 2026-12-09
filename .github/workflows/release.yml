@@ -19,6 +19,7 @@ jobs:
       url: https://pypi.org/project/sigilpack/
     permissions:
       id-token: write
+      actions: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,3 +44,11 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: dist-build/
+      # The tag now exists, so the site can pick up the release article. The
+      # rebuild runs on main because the github-pages environment allows no
+      # other ref, and it is a dispatch rather than a trigger on the tag for
+      # the same reason.
+      - name: rebuild the site now the tag exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

@@ -2,14 +2,17 @@ name: pages
 
 # The site is built from this repository and deployed from it: no second repo,
 # no hand-uploaded artefact. A tag publishes its own article because the release
-# index is read from the tags at build time, so `release: published` only needs
-# to rebuild and redeploy.
+# index is read from the tags at build time, so the release workflow asks for a
+# rebuild once the tag exists.
+#
+# This workflow only ever runs on main. The github-pages environment allows no
+# other ref, so a run on a tag ref is refused by that policy before its first
+# step, which is what a `release: published` trigger used to do on every release:
+# a red X for a deployment that could never have been allowed.
 
 on:
   push:
     branches: [main]
-  release:
-    types: [published]
   workflow_dispatch:
 
 permissions:
