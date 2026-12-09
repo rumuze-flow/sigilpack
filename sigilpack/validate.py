@@ -1,6 +1,7 @@
 """Checks for the source tree, the plugin layer and every emitted target."""
 import argparse
 import json
+from pathlib import Path
 import re
 import sys
 
@@ -302,6 +303,51 @@ def check_target(target, skills, plugins, report):
         report.check(perms in files, scope, name, "PERMISSIONS.md was not emitted")
 
 
+HOST_VERIFICATION = Path(__file__).resolve().parent.parent / "protocols" / "host-verification.json"
+
+
+def check_host_verification(report, path=None):
+    """Every target states how far it is verified, and against which document.
+
+    The file is the claim. A target we have only checked against a host's
+    documentation must say so, and must name what nobody has watched happen.
+    """
+    import re
+
+    path = Path(path or HOST_VERIFICATION)
+    scope, name = "protocols", "host-verification"
+    if not report.check(path.exists(), scope, name, f"{path} is missing"):
+        return
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        report.fail(scope, name, f"{path.name} is not valid JSON: {exc}")
+        return
+    report.check(bool(re.match(r"^\d{4}-\d{2}-\d{2}$", str(data.get("read_on", "")))),
+                 scope, name, "read_on is not an ISO date")
+    rows = {row.get("target"): row for row in data.get("targets", []) if isinstance(row, dict)}
+    report.check(not sorted(set(rows) - set(core.TARGETS)), scope, name,
+                 f"verification names targets that are not targets: {sorted(set(rows) - set(core.TARGETS))}")
+    for target in core.TARGETS:
+        if not report.check(target in rows, scope, name, f"no verification entry for {target}"):
+            continue
+        row = rows[target]
+        verified_by = row.get("verified_by")
+        report.check(verified_by in ("real-load", "documented-format"), scope, name,
+                     f"{target}: verified_by is {verified_by!r}")
+        report.check(bool(row.get("real_load")) == (verified_by == "real-load"), scope, name,
+                     f"{target}: real_load and verified_by disagree")
+        report.check(bool(str(row.get("load_path", "")).strip()), scope, name,
+                     f"{target}: no load_path")
+        report.check(bool(row.get("sources")), scope, name, f"{target}: no source document")
+        for source in row.get("sources") or []:
+            report.check(str(source).startswith("http"), scope, name,
+                         f"{target}: source {source!r} is not a URL")
+        report.check(bool(row.get("checks")), scope, name, f"{target}: says nothing about what was checked")
+        report.check(bool(row.get("not_checked")), scope, name,
+                     f"{target}: does not say what nobody checked")
+
+
 def _cli_commands():
     """Every subcommand the parser accepts, so the reference cannot drift from the CLI."""
     from . import cli
@@ -391,6 +437,7 @@ def run(targets=None, strict=False, plugin=None):
     for target in selected:
         check_target(target, core.load_skills(), plugins, report)
 
+    check_host_verification(report)
     check_project(report, skills)
     total, _ = core.listing_cost(skills)
     tokens = total_tokens(skills)

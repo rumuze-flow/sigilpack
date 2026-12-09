@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "read_on": "2026-12-09",
+  "note": "What we checked about each emit target, and what we did not. verified_by is 'real-load' only when someone ran the host and watched it load the skill; every entry here is 'documented-format', which means the emitted files were checked field by field against the host's own documentation read on read_on. A host moving its format makes this file stale, not wrong: re-read the source, then update it.",
+  "targets": [
+    {
+      "target": "claude-code",
+      "load_path": ".claude/skills/<name>/SKILL.md or a plugin's skills/",
+      "manifest": ".claude-plugin/plugin.json",
+      "verified_by": "documented-format",
+      "real_load": false,
+      "sources": [
+        "https://code.claude.com/docs/en/skills"
+      ],
+      "checks": [
+        "the manifest is emitted at the documented path and parses as JSON",
+        "every emitted SKILL.md opens with frontmatter carrying the six portable fields",
+        "no emitted frontmatter carries a host-only field"
+      ],
+      "not_checked": [
+        "that Claude Code loads the directory and lists the skill by name",
+        "that the description survives the host's own listing truncation"
+      ]
+    },
+    {
+      "target": "codex",
+      "load_path": ".agents/skills/<name>/SKILL.md, scanned from the working directory up",
+      "manifest": "plugin.json",
+      "verified_by": "documented-format",
+      "real_load": false,
+      "sources": [
+        "https://learn.chatgpt.com/docs/build-skills"
+      ],
+      "checks": [
+        "the portable plugin.json is emitted and parses as JSON",
+        "every emitted SKILL.md carries the six portable fields",
+        "the whole listing stays under the 8000 character budget the host applies"
+      ],
+      "not_checked": [
+        "that Codex discovers the directory from a real working tree",
+        "that Codex shortens descriptions in the order its documentation describes"
+      ]
+    },
+    {
+      "target": "antigravity",
+      "load_path": "skills/<name>/SKILL.md inside a plugin",
+      "manifest": "plugin.json",
+      "verified_by": "documented-format",
+      "real_load": false,
+      "sources": [
+        "https://antigravity.google/docs/skills/"
+      ],
+      "checks": [
+        "the manifest is emitted and parses as JSON",
+        "no emitted file is over 800 lines or 46080 bytes",
+        "the preloaded body stays under 24000 bytes"
+      ],
+      "not_checked": [
+        "that the host preloads the body and evicts skills by the rule it documents",
+        "that the shared 20000 token budget behaves as documented across skills and MCP tools"
+      ]
+    },
+    {
+      "target": "gemini-cli",
+      "load_path": ".agents/skills/<name>/SKILL.md",
+      "manifest": "gemini-extension.json",
+      "verified_by": "documented-format",
+      "real_load": false,
+      "sources": [
+        "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+      ],
+      "checks": [
+        "the three fields we write are emitted and parse as JSON",
+        "every emitted SKILL.md carries the six portable fields"
+      ],
+      "not_checked": [
+        "the load path itself: no Gemini CLI document was read for it, it is the same .agents/skills convention the other targets document",
+        "the manifest schema, which is not published: the validator warns instead of passing it",
+        "that Gemini CLI is still the supported route, since Antigravity replaced it for unpaid and Google One users on 18 Jun 2026"
+      ]
+    },
+    {
+      "target": "agents",
+      "load_path": ".agents/skills/<name>/SKILL.md, indexed by AGENTS.md",
+      "manifest": "AGENTS.md",
+      "verified_by": "documented-format",
+      "real_load": false,
+      "sources": [
+        "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+      ],
+      "checks": [
+        "the index is emitted and links every entry it lists",
+        "every emitted SKILL.md carries the six portable fields"
+      ],
+      "not_checked": [
+        "that any specific reader indexes the directory; AGENTS.md leaves the discovery to the reader, so only the portable file format is checked",
+        "that a given reader follows the index, since AGENTS.md leaves that to the reader"
+      ]
+    }
+  ]
+}
