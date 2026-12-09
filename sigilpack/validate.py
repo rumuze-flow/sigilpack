@@ -68,6 +68,68 @@ def total_tokens(skills):
     return total // 4
 
 
+# A body that instructs something its contract does not declare. Each rule is a
+# text match against the declared block, so the answer is the same every time and
+# needs no model. The Sources section is excluded: a citation is a URL on purpose.
+BODY_URL = re.compile(r"https?://\S+")
+BODY_FETCH = re.compile(r"\b(curl|wget|fetch|download|requests\.get|urllib)\b", re.I)
+BODY_PIP = re.compile(r"pip3? install\s+(?:-{1,2}[A-Za-z0-9-]+\s+)*['\"]?([A-Za-z0-9_.-]+)")
+BODY_SECRET = re.compile(r"(os\.environ|os\.getenv|\$\{?[A-Z][A-Z0-9_]{2,}\}?|~/\.aws|~/\.ssh|~/\.netrc|\bid_rsa\b|(^|\s)\.env\b)")
+BODY_WRITE = re.compile(
+    r"(?<![-=])>\s*[`'\"]?(?:\.{0,2}/|~/|[A-Za-z0-9_.-]+/)[\w./-]*"
+    r"|\b(?:write|save|create|append|output|record)\b[^\n]{0,40}?\b(?:to|into|at)\s+"
+    r"[`'\"]?(?:\.{0,2}/|~/|[A-Za-z0-9_.-]+/)[\w./-]+",
+    re.I)
+
+
+def check_body_contract(skill, report):
+    """The body must not instruct what the contract does not declare.
+
+    Four rules, one per declared block: a URL fetch against `network`, a package
+    install against `runtime.packages`, a secret read against `credentials`, and a
+    path written against `filesystem`. Prose like "write the report" is not a path
+    and does not trip the last one; `tests/test_body_contract.py` pins that.
+    """
+    c = skill["contract"]
+    name = skill["name"]
+    scope = "plugin:" + skill["plugin"] if skill.get("plugin") else "source"
+    perms = c.get("permissions") or {}
+    rt = c.get("runtime") or {}
+    prose = skill["body"].decode("utf-8", "replace").split("## Sources", 1)[0]
+    lines = list(enumerate(prose.splitlines(), 1))
+
+    if perms.get("network") is False:
+        for n, line in lines:
+            if BODY_FETCH.search(line) and BODY_URL.search(line):
+                report.fail(scope, name, f"body line {n} fetches a URL, permissions.network is false")
+
+    declared = {re.split(r"[<>=!\[ ;]", str(p).strip())[0].lower()
+                for p in (rt.get("packages") or []) + ((rt.get("optional") or {}).get("packages") or [])}
+    for n, line in lines:
+        for m in BODY_PIP.finditer(line):
+            if m.group(1).lower() not in declared:
+                report.fail(scope, name,
+                            f"body line {n} says pip install {m.group(1)}, runtime does not declare it")
+
+    if not (perms.get("credentials") or []):
+        for n, line in lines:
+            m = BODY_SECRET.search(line)
+            if m:
+                report.fail(scope, name,
+                            f"body line {n} reads a secret ({m.group(0).strip()}), "
+                            f"permissions.credentials is empty")
+
+    if perms.get("filesystem") in ("read", "none"):
+        for n, line in lines:
+            m = BODY_WRITE.search(line)
+            if m:
+                report.fail(scope, name,
+                            f"body line {n} writes a path ({m.group(0).strip()}), "
+                            f"permissions.filesystem is {perms.get('filesystem')}")
+
+    report.ok(scope, name)
+
+
 def check_skill(skill, report, strict):
     name = skill["name"]
     scope = "plugin:" + skill["plugin"] if skill.get("plugin") else "source"
@@ -139,6 +201,7 @@ def check_skill(skill, report, strict):
 
     body = skill["body"]
     text = body.decode("utf-8", "replace")
+    check_body_contract(skill, report)
     report.check(text.startswith("# "), scope, name, "body does not start with a level one heading")
     report.check(not text.startswith("---"), scope, name, "body starts with frontmatter, the emitter owns that")
     report.check(len(body) <= core.CEILINGS["body_bytes"], scope, name,
