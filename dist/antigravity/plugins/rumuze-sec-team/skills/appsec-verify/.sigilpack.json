@@ -1,0 +1,43 @@
+{
+  "contract": {
+    "check": "python3 ../../check_pack.py --skill appsec-verify",
+    "description": "Verify an application against ASVS 5.0.0 at a chosen level, with evidence for every requirement. Use when someone asks how secure an app is, whether it meets a level, or what stands between it and an audit.",
+    "license": "Apache-2.0",
+    "measurement": {
+      "date": "",
+      "method": "run the same review task twice, once with the skill available and once without, and compare tool calls and the reviewer's corrections",
+      "status": "unmeasured",
+      "with": "",
+      "without": ""
+    },
+    "name": "appsec-verify",
+    "owner": "rumuze-flow",
+    "permissions": {
+      "credentials": [],
+      "exec": [],
+      "filesystem": "read-write",
+      "justification": "reads repository, config, running instance if the user provides access; writes docs/security/asvs-report.md",
+      "network": false
+    },
+    "references": [
+      "references/asvs-worksheet.md"
+    ],
+    "runtime": {
+      "interpreter": "any model, no code shipped with the entry",
+      "network": false,
+      "notes": "tools: read, write; approval: write",
+      "packages": []
+    },
+    "status": "draft",
+    "targets": [
+      "claude-code",
+      "codex",
+      "antigravity",
+      "gemini-cli",
+      "agents"
+    ],
+    "version": "0.1.0"
+  },
+  "plugin": "rumuze-sec-team",
+  "target": "antigravity"
+}

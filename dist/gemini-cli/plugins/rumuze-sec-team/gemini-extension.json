@@ -1,0 +1,5 @@
+{
+  "name": "rumuze-sec-team",
+  "version": "0.1.0",
+  "description": "A security team as skills: twelve specialisations, each a short procedure with a proof, a failure path and the framework version it works to. Built from what OWASP, NIST, MITRE, CIS and FIRST organise security work into."
+}

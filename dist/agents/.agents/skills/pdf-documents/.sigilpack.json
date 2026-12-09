@@ -1,0 +1,54 @@
+{
+  "contract": {
+    "check": "python3 scripts/selftest.py",
+    "description": "Read, extract, merge, split, rotate, fill or OCR PDF files. Use when a task involves a .pdf file, form filling, scanned pages, or producing a PDF. Not for editing a PDF's visual layout or for converting Office files.",
+    "license": "Apache-2.0",
+    "measurement": {
+      "date": "",
+      "method": "run five PDF tasks twice, once with the skill available and once without, and compare tool calls, wall time and answer quality",
+      "status": "unmeasured",
+      "with": "",
+      "without": ""
+    },
+    "name": "pdf-documents",
+    "owner": "sigilpack",
+    "permissions": {
+      "credentials": [],
+      "exec": [
+        "python3 scripts/pdf_tool.py"
+      ],
+      "filesystem": "read-write",
+      "justification": "reads the input PDF and writes output files beside it; no network, no credentials",
+      "network": false
+    },
+    "references": [
+      "references/operations.md",
+      "references/forms.md"
+    ],
+    "runtime": {
+      "interpreter": "python3",
+      "network": false,
+      "notes": "text, merge, split, rotate and info need pypdf alone; tables need pdfplumber; creating a PDF needs reportlab; OCR needs pdf2image plus poppler and tesseract",
+      "packages": [
+        "pypdf>=4.0",
+        "pdfplumber>=0.11",
+        "reportlab>=4.0"
+      ],
+      "system": [
+        "poppler-utils (pdftoppm), OCR path only",
+        "tesseract, OCR path only"
+      ]
+    },
+    "status": "draft",
+    "targets": [
+      "claude-code",
+      "codex",
+      "antigravity",
+      "gemini-cli",
+      "agents"
+    ],
+    "version": "0.1.0"
+  },
+  "plugin": null,
+  "target": "agents"
+}

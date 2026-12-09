@@ -1,0 +1,36 @@
+{
+  "name": "sigilpack",
+  "owner": {
+    "name": "Rumuz"
+  },
+  "plugins": [
+    {
+      "name": "sigilpack",
+      "source": "./",
+      "description": "Portable agent skills: one source, every host, checked before it ships.",
+      "skills": [
+        "skills/pdf-documents",
+        "skills/skill-authoring"
+      ]
+    },
+    {
+      "name": "rumuze-sec-team",
+      "source": "./plugins/rumuze-sec-team",
+      "description": "A security team as skills: twelve specialisations, each a short procedure with a proof, a failure path and the framework version it works to. Built from what OWASP, NIST, MITRE, CIS and FIRST organise security work into.",
+      "skills": [
+        "skills/threat-model",
+        "skills/secure-code-review",
+        "skills/appsec-verify",
+        "skills/web-pentest",
+        "skills/api-security",
+        "skills/supply-chain",
+        "skills/cloud-iac",
+        "skills/detection-logging",
+        "skills/incident-response",
+        "skills/vuln-triage",
+        "skills/ai-agent-security",
+        "skills/secure-sdlc"
+      ]
+    }
+  ]
+}

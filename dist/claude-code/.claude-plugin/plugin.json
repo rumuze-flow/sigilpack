@@ -1,0 +1,9 @@
+{
+  "name": "sigilpack",
+  "description": "Portable agent skills: one source, every host, checked before it ships.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Rumuz"
+  },
+  "license": "Apache-2.0"
+}

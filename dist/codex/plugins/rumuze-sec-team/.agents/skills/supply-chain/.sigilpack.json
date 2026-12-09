@@ -1,0 +1,45 @@
+{
+  "contract": {
+    "check": "python3 ../../check_pack.py --skill supply-chain",
+    "description": "Check dependencies, build and release integrity against OWASP A03:2025, the NIST SSDF and SLSA v1.2. Use before a release, after a dependency change, or when someone asks whether the build can be trusted.",
+    "license": "Apache-2.0",
+    "measurement": {
+      "date": "",
+      "method": "run the same review task twice, once with the skill available and once without, and compare tool calls and the reviewer's corrections",
+      "status": "unmeasured",
+      "with": "",
+      "without": ""
+    },
+    "name": "supply-chain",
+    "owner": "rumuze-flow",
+    "permissions": {
+      "credentials": [],
+      "exec": [
+        "scripts/sbom_diff.py"
+      ],
+      "filesystem": "read-write",
+      "justification": "reads lockfiles, manifests, CI config, build logs, SBOM, release artefacts; writes docs/security/supply-chain.md; network read-only registry lookups: registry.npmjs.org, pypi.org, proxy.golang.org",
+      "network": true
+    },
+    "references": [
+      "references/ssdf-checks.md"
+    ],
+    "runtime": {
+      "interpreter": "any model, no code shipped with the entry",
+      "network": true,
+      "notes": "tools: read, shell; network: registries only, read-only; approval: any network call, any write",
+      "packages": []
+    },
+    "status": "draft",
+    "targets": [
+      "claude-code",
+      "codex",
+      "antigravity",
+      "gemini-cli",
+      "agents"
+    ],
+    "version": "0.1.0"
+  },
+  "plugin": "rumuze-sec-team",
+  "target": "codex"
+}

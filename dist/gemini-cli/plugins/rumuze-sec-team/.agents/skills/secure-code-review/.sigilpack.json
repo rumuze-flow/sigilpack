@@ -1,0 +1,43 @@
+{
+  "contract": {
+    "check": "python3 ../../check_pack.py --skill secure-code-review",
+    "description": "Review a diff or module for the weaknesses that actually get exploited. Use on a pull request, a security-sensitive module, or before shipping auth, upload, payment or parsing code.",
+    "license": "Apache-2.0",
+    "measurement": {
+      "date": "",
+      "method": "run the same review task twice, once with the skill available and once without, and compare tool calls and the reviewer's corrections",
+      "status": "unmeasured",
+      "with": "",
+      "without": ""
+    },
+    "name": "secure-code-review",
+    "owner": "rumuze-flow",
+    "permissions": {
+      "credentials": [],
+      "exec": [],
+      "filesystem": "read",
+      "justification": "reads the diff, the files it touches, config, test files; writes none unless the user asks for a report file",
+      "network": false
+    },
+    "references": [
+      "references/cwe-hotspots.md"
+    ],
+    "runtime": {
+      "interpreter": "any model, no code shipped with the entry",
+      "network": false,
+      "notes": "tools: read; approval: ",
+      "packages": []
+    },
+    "status": "draft",
+    "targets": [
+      "claude-code",
+      "codex",
+      "antigravity",
+      "gemini-cli",
+      "agents"
+    ],
+    "version": "0.1.0"
+  },
+  "plugin": "rumuze-sec-team",
+  "target": "gemini-cli"
+}

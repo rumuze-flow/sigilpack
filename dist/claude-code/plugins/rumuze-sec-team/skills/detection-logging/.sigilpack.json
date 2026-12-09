@@ -1,0 +1,41 @@
+{
+  "contract": {
+    "check": "python3 ../../check_pack.py --skill detection-logging",
+    "description": "Check whether an attack on this system would be logged, alerted and retained. Use when someone asks \"would we see it\", before an incident review, or when logging is being changed.",
+    "license": "Apache-2.0",
+    "measurement": {
+      "date": "",
+      "method": "run the same review task twice, once with the skill available and once without, and compare tool calls and the reviewer's corrections",
+      "status": "unmeasured",
+      "with": "",
+      "without": ""
+    },
+    "name": "detection-logging",
+    "owner": "rumuze-flow",
+    "permissions": {
+      "credentials": [],
+      "exec": [],
+      "filesystem": "read-write",
+      "justification": "reads logging config, log samples the user supplies, alert rules, the threat model; writes docs/security/detection-review.md, docs/security/rules/*.yml",
+      "network": false
+    },
+    "references": [],
+    "runtime": {
+      "interpreter": "any model, no code shipped with the entry",
+      "network": false,
+      "notes": "tools: read, write; approval: any write",
+      "packages": []
+    },
+    "status": "draft",
+    "targets": [
+      "claude-code",
+      "codex",
+      "antigravity",
+      "gemini-cli",
+      "agents"
+    ],
+    "version": "0.1.0"
+  },
+  "plugin": "rumuze-sec-team",
+  "target": "claude-code"
+}
