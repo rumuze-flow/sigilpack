@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "site"))
 
+import build  # noqa: E402
 import mdlite  # noqa: E402
 import model  # noqa: E402
 
@@ -91,6 +92,54 @@ Nothing yet.
 
     def test_missing_changelog_is_empty(self):
         self.assertEqual(model.parse_changelog(""), [])
+
+
+class ReleaseArticle(unittest.TestCase):
+    """A release with no changelog section still has to make a real article,
+    and a release with nothing at all has to fail the build."""
+
+    class Site:
+        base = ""
+
+        def href(self, path):
+            return path
+
+    NUMBERS = {
+        "entries": 14,
+        "targets": 5,
+        "catalog_min": 3901,
+        "catalog_max": 4013,
+        "measured": 0,
+        "body_min": 2584,
+        "body_max": 4714,
+    }
+
+    def release(self, changelog=None, commits=None):
+        return {
+            "tag": "v0.9.0",
+            "version": "0.9.0",
+            "date": "2026-12-20T10:00:00+00:00",
+            "prev": "v0.1.0",
+            "commits": commits or [],
+            "changelog": changelog or [],
+            "diff": {"files": 3, "insertions": 40, "deletions": 2},
+            "numbers": self.NUMBERS,
+            "requires_python": ">=3.10",
+        }
+
+    def test_release_without_changelog_still_writes_an_article(self):
+        commits = [
+            {"sha": "a" * 40, "short": "aaaaaaa", "date": "2026-12-20T09:00:00+00:00", "subject": "feat: something shipped"}
+        ]
+        markdown = build.release_markdown(self.release(commits=commits), self.Site())
+        self.assertIn("has no section in `CHANGELOG.md`", markdown)
+        self.assertIn("feat: something shipped", markdown)
+        self.assertIn("14 entries", markdown)
+        self.assertGreater(len(mdlite.to_text(markdown).split()), 80)
+
+    def test_release_with_nothing_at_all_fails_the_build(self):
+        with self.assertRaises(SystemExit):
+            build.release_markdown(self.release(), self.Site())
 
 
 if __name__ == "__main__":

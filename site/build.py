@@ -101,6 +101,10 @@ class Site:
         self.out = Path(out)
         self.project = model.load_project(ROOT)
         self.releases = model.load_releases(ROOT)
+        if not self.releases:
+            raise SystemExit(
+                "no v* tags in this repository: the site is built from tags, and there is nothing to publish"
+            )
         self.pages = []
         self.facts = self._facts()
 
@@ -123,9 +127,9 @@ class Site:
             "license": "Apache-2.0",
             "release_count": fmt(len(self.releases)),
             "release_count_word": "One release" if len(self.releases) == 1 else "%s releases" % fmt(len(self.releases)),
-            "latest_version": latest["version"] if latest else "0.1.0",
-            "latest_tag": latest["tag"] if latest else "v0.1.0",
-            "latest_date": human_date(latest["date"]) if latest else "",
+            "latest_version": latest["version"],
+            "latest_tag": latest["tag"],
+            "latest_date": human_date(latest["date"]),
             "commit_count": fmt(len(latest["commits"])) if latest else "0",
             "unreleased": fmt(
                 int(model.git("rev-list", "--count", "HEAD", cwd=ROOT))
@@ -480,6 +484,11 @@ def commits_html(rel, shown=10):
 
 def release_markdown(rel, site):
     nums = rel["numbers"] or {}
+    if not rel["changelog"] and not rel["commits"]:
+        raise SystemExit(
+            "release %s has no changelog section and no commits: there is nothing to write an article about"
+            % rel["tag"]
+        )
     lines = ["# sigilpack %s" % rel["version"], "", release_lede(rel, site), ""]
     lines.append(
         "**Released** %s · **Tag** [`%s`](%s/tree/%s) · **PyPI** [`%s`](https://pypi.org/project/sigilpack/%s/)"
@@ -492,7 +501,11 @@ def release_markdown(rel, site):
             lines += ["- %s" % item for item in items]
             lines.append("")
     else:
-        lines += ["This release has no changelog section; the commits below are the record.", ""]
+        lines += [
+            "This release has no section in `CHANGELOG.md`. The commits in the range below are what "
+            "shipped, and they are the record the article is built from.",
+            "",
+        ]
 
     lines += ["## By the numbers", "", "| Measure | Value |", "| --- | --- |"]
     lines.append("| Entries | %s |" % nums.get("entries", 0))
@@ -575,6 +588,12 @@ def build_release_pages(site):
             release_summary(rel),
         )
         markdown = release_markdown(rel, site)
+        words = len(mdlite.to_text(markdown).split())
+        if words < 80:
+            raise SystemExit(
+                "release %s produced a %d-word article: too little to publish, fix the tag or the changelog"
+                % (rel["tag"], words)
+            )
         body = '<div class="wrap"><article class="prose">%s</article></div>' % mdlite.render(markdown)
         trail = [("Home", "/"), ("Releases", "/releases/"), (rel["tag"], None)]
         article = {
