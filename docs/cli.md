@@ -48,7 +48,7 @@ Writes the entries into the directory a host loads skills from.
 
 Detection looks for `CLAUDE.md` and `.claude/` (claude-code), `AGENTS.md` and `.agents/` (codex, agents), `.gemini/` and `GEMINI.md` (gemini-cli), `.antigravity/` (antigravity). More than one match, or none, is a usage error that names the choices rather than a guess.
 
-An entry whose declared `runtime.packages` or `runtime.system` is not present here is skipped, and the reason is printed with the `pip install` line. `--all` installs it anyway.
+An entry whose declared `runtime.packages` or `runtime.system` is not present here is skipped, and the reason is printed with the `pip install` line. `--all` installs it anyway. If every selected entry is skipped, nothing is written and the command exits 1, naming what each one is missing.
 
 The manifest `.sigilpack-install.json` at the install root records the tool version, the target, the scope, the time, and every file written per entry. `uninstall` reads it.
 
