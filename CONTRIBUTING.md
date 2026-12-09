@@ -110,6 +110,8 @@ Every push runs `.github/workflows/validate.yml`:
 
 Run the same list locally before you push. `python3 -m sigilpack validate` and `python3 -m sigilpack test` catch most of it in under two seconds.
 
+A tag push runs a second workflow, `.github/workflows/release.yml`. It checks that the tag matches the version in `pyproject.toml`, re-runs the validator, the emit check and the measure check, builds and checks the sdist and the wheel, and publishes to PyPI through Trusted Publishing. No token is stored for it. `docs/releasing.md` is the checklist.
+
 ## Commits
 
 One change per commit, and the message says what changed and why. Conventional Commits, because a stranger reading `git log` should see the shape of the project without opening it:
