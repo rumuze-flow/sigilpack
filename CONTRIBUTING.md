@@ -1,6 +1,6 @@
 # Contributing
 
-This repository is private. One maintainer pushes to `main`, and there is no pull-request flow to describe until the repository opens. What follows is the bar a change has to clear, written now so the first outside entry is held to it rather than to taste.
+The repository is public. One maintainer pushes to `main`, and there is no pull-request flow: an outside change arrives as an issue, and the maintainer writes the commit. What follows is the bar a change has to clear, so an outside entry is held to it rather than to taste.
 
 Two kinds of change are welcome: a fix to the tool or to an existing entry, and a new entry (a skill, or a pack of skills). Everything else is a decision, and decisions are recorded in `docs/decisions.md` before they are code.
 

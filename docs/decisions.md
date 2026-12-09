@@ -32,6 +32,8 @@ Apache-2.0, matching the ecosystem the entries live in and its patent grant. `LI
 
 The repository is private, nothing is published, and there is no pull-request flow. Several documents therefore state a bar rather than a process: `CONTRIBUTING.md` describes the review an outside entry will get, and it says plainly that the flow does not exist yet. That is deliberate. Writing a PR template for a flow nobody can use would be a file that exists only to look complete.
 
+**Superseded in part, 2026-12-09.** The repository is public, 0.1.0 is tagged `v0.1.0` and published to PyPI, and issues are open. What still holds is the missing pull-request flow: an outside change arrives as an issue and the maintainer writes the commit, so `CONTRIBUTING.md` still states a bar rather than a review process.
+
 ## D5. No invented pass rates
 
 The cost side is computed from the files by `sigilpack measure`. The pass-rate side requires a real run, and the harness exits 77 without a model API key rather than producing a number. Fourteen entries are `unmeasured` today and say so in their contract, their `PERMISSIONS.md` and their emitted metadata. The harness scores text only, because it does not execute tools; every result file says that too.

@@ -10,11 +10,11 @@ Include: what you ran, what you expected, what happened, and the version (`sigil
 
 ## What happens next
 
-This is a single-maintainer, pre-release repository. There is no response-time commitment and no bug bounty, and saying otherwise would be a claim the project cannot keep. What is true today: reports are read, a confirmed problem is fixed on `main` with a test that fails before the fix, and the advisory is published in this repository once a fix exists. If a report needs a decision only the owner can make, it waits for that decision rather than being closed.
+This is a single-maintainer repository. There is no response-time commitment and no bug bounty, and saying otherwise would be a claim the project cannot keep. What is true today: reports are read, a confirmed problem is fixed on `main` with a test that fails before the fix, and the advisory is published in this repository once a fix exists. If a report needs a decision only the owner can make, it waits for that decision rather than being closed.
 
 ## Supported versions
 
-0.2.x, which is what `main` holds. Nothing is released and nothing is tagged, so there is no older version to patch. When releases start, `docs/releasing.md` states which line gets fixes.
+0.1.x is the supported line. 0.1.0 is the only release so far: tag [`v0.1.0`](https://github.com/rumuze-flow/sigilpack/releases/tag/v0.1.0), published to PyPI as [sigilpack 0.1.0](https://pypi.org/project/sigilpack/0.1.0/). `main` runs ahead of the last release, so a fix lands on `main` first and reaches installed users in the next 0.1.x. `docs/releasing.md` states how a release is cut and which line gets fixes.
 
 ## What the permission model guarantees
 
@@ -39,7 +39,7 @@ Each guarantee below is enforced by `sigilpack/validate.py` and runs in CI, so i
 - **No signing and no checksums.** An emitted tree is not verified after it leaves this repository. A tag and an artifact are the plan, not the current state.
 - **The emitted trees are instructions, not code review.** `PERMISSIONS.md` tells a reviewer what to look at. It does not tell them the entry is safe.
 - **Third-party packages are outside this repo.** `pypdf`, `pdfplumber`, `reportlab` and `pdf2image` are declared by the entries that need them; their own security is theirs.
-- **Nothing is public.** While the repository is private, a report that depends on public visibility (a published advisory, a CVE) may have to wait for the repository to open.
+- **The repository is public, so only the channel keeps a report private.** Private vulnerability reporting holds a report closed until a fix exists; an issue opened with the details is public the moment it is filed.
 
 ## The rules we hold ourselves to
 
