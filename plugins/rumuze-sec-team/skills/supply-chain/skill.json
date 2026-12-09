@@ -1,0 +1,41 @@
+{
+  "name": "supply-chain",
+  "description": "Check dependencies, build and release integrity against OWASP A03:2025, the NIST SSDF and SLSA v1.2. Use before a release, after a dependency change, or when someone asks whether the build can be trusted.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "status": "draft",
+  "owner": "rumuze-flow",
+  "targets": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "gemini-cli",
+    "agents"
+  ],
+  "runtime": {
+    "interpreter": "any model, no code shipped with the entry",
+    "packages": [],
+    "network": true,
+    "notes": "tools: read, shell; network: registries only, read-only; approval: any network call, any write"
+  },
+  "permissions": {
+    "filesystem": "read-write",
+    "network": true,
+    "exec": [
+      "scripts/sbom_diff.py"
+    ],
+    "credentials": [],
+    "justification": "reads lockfiles, manifests, CI config, build logs, SBOM, release artefacts; writes docs/security/supply-chain.md; network read-only registry lookups: registry.npmjs.org, pypi.org, proxy.golang.org"
+  },
+  "references": [
+    "references/ssdf-checks.md"
+  ],
+  "check": "python3 ../../check_pack.py --skill supply-chain",
+  "measurement": {
+    "status": "unmeasured",
+    "method": "run the same review task twice, once with the skill available and once without, and compare tool calls and the reviewer's corrections",
+    "with": "",
+    "without": "",
+    "date": ""
+  }
+}

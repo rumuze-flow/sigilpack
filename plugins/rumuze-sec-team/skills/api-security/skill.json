@@ -1,0 +1,37 @@
+{
+  "name": "api-security",
+  "description": "Test an API against the OWASP API Security Top 10 2023, object-level authorization first. Use for REST, GraphQL or gRPC endpoints, an OpenAPI spec, a mobile backend, or a partner integration.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "status": "draft",
+  "owner": "rumuze-flow",
+  "targets": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "gemini-cli",
+    "agents"
+  ],
+  "runtime": {
+    "interpreter": "any model, no code shipped with the entry",
+    "packages": [],
+    "network": true,
+    "notes": "tools: read, write, shell; network: target only, as scoped; approval: any request to the target, any write"
+  },
+  "permissions": {
+    "filesystem": "read-write",
+    "network": true,
+    "exec": [],
+    "credentials": [],
+    "justification": "reads OpenAPI or schema, gateway config, the API as scoped; writes docs/security/api-review.md; network the target API only, inside the scope the user wrote"
+  },
+  "references": [],
+  "check": "python3 ../../check_pack.py --skill api-security",
+  "measurement": {
+    "status": "unmeasured",
+    "method": "run the same review task twice, once with the skill available and once without, and compare tool calls and the reviewer's corrections",
+    "with": "",
+    "without": "",
+    "date": ""
+  }
+}

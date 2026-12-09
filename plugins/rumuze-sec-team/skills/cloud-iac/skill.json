@@ -1,0 +1,37 @@
+{
+  "name": "cloud-iac",
+  "description": "Review infrastructure as code and container images for exposure, identity and baseline drift. Use on Terraform, Kubernetes manifests, Dockerfiles, or a cloud account someone wants checked for the obvious holes.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "status": "draft",
+  "owner": "rumuze-flow",
+  "targets": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "gemini-cli",
+    "agents"
+  ],
+  "runtime": {
+    "interpreter": "any model, no code shipped with the entry",
+    "packages": [],
+    "network": false,
+    "notes": "tools: read, shell; approval: any write"
+  },
+  "permissions": {
+    "filesystem": "read-write",
+    "network": false,
+    "exec": [],
+    "credentials": [],
+    "justification": "reads IaC files, Dockerfiles, manifests, exported config, pipeline config; writes docs/security/infra-review.md"
+  },
+  "references": [],
+  "check": "python3 ../../check_pack.py --skill cloud-iac",
+  "measurement": {
+    "status": "unmeasured",
+    "method": "run the same review task twice, once with the skill available and once without, and compare tool calls and the reviewer's corrections",
+    "with": "",
+    "without": "",
+    "date": ""
+  }
+}

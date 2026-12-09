@@ -1,0 +1,39 @@
+{
+  "name": "ai-agent-security",
+  "description": "Review an LLM or agent system for prompt injection, tool misuse, excessive agency and data leakage. Use for prompts, tool definitions, RAG pipelines, MCP servers, multi-agent setups, or any agent that acts on its own.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "status": "draft",
+  "owner": "rumuze-flow",
+  "targets": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "gemini-cli",
+    "agents"
+  ],
+  "runtime": {
+    "interpreter": "any model, no code shipped with the entry",
+    "packages": [],
+    "network": false,
+    "notes": "tools: read, write; approval: any write"
+  },
+  "permissions": {
+    "filesystem": "read-write",
+    "network": false,
+    "exec": [],
+    "credentials": [],
+    "justification": "reads prompts, tool definitions, retrieval config, agent code, logs; writes docs/security/agent-review.md"
+  },
+  "references": [
+    "references/llm-and-agentic-map.md"
+  ],
+  "check": "python3 ../../check_pack.py --skill ai-agent-security",
+  "measurement": {
+    "status": "unmeasured",
+    "method": "run the same review task twice, once with the skill available and once without, and compare tool calls and the reviewer's corrections",
+    "with": "",
+    "without": "",
+    "date": ""
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "secure-sdlc",
+  "description": "Put security gates into a delivery pipeline and prove each one can fail: pick the few that pay, define the evidence each produces, wire them into CI, and record exceptions with an owner and an expiry. Use when a team ships regularly and wants checks that block rather than a policy document.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "status": "draft",
+  "owner": "rumuze-flow",
+  "targets": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "gemini-cli",
+    "agents"
+  ],
+  "runtime": {
+    "interpreter": "python3",
+    "packages": [],
+    "network": false,
+    "notes": "pure reading and writing of configuration and policy; no packages, no network"
+  },
+  "permissions": {
+    "filesystem": "read-write",
+    "network": false,
+    "exec": [],
+    "credentials": [],
+    "justification": "reads pipeline configuration and writes gate definitions and policy notes; does not change CI settings itself"
+  },
+  "references": [
+    "references/gates.md"
+  ],
+  "check": "python3 ../../check_pack.py --skill secure-sdlc",
+  "measurement": {
+    "status": "unmeasured",
+    "method": "run the same authoring request with and without the skill and compare the number of tool calls and the reviewer's corrections",
+    "with": "",
+    "without": "",
+    "date": ""
+  }
+}

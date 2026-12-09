@@ -1,0 +1,39 @@
+{
+  "name": "appsec-verify",
+  "description": "Verify an application against ASVS 5.0.0 at a chosen level, with evidence for every requirement. Use when someone asks how secure an app is, whether it meets a level, or what stands between it and an audit.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "status": "draft",
+  "owner": "rumuze-flow",
+  "targets": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "gemini-cli",
+    "agents"
+  ],
+  "runtime": {
+    "interpreter": "any model, no code shipped with the entry",
+    "packages": [],
+    "network": false,
+    "notes": "tools: read, write; approval: write"
+  },
+  "permissions": {
+    "filesystem": "read-write",
+    "network": false,
+    "exec": [],
+    "credentials": [],
+    "justification": "reads repository, config, running instance if the user provides access; writes docs/security/asvs-report.md"
+  },
+  "references": [
+    "references/asvs-worksheet.md"
+  ],
+  "check": "python3 ../../check_pack.py --skill appsec-verify",
+  "measurement": {
+    "status": "unmeasured",
+    "method": "run the same review task twice, once with the skill available and once without, and compare tool calls and the reviewer's corrections",
+    "with": "",
+    "without": "",
+    "date": ""
+  }
+}
