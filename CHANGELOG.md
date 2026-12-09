@@ -23,6 +23,7 @@ The first public release. Fourteen entries, five emit targets, a plugin layer, a
 - `protocols/external-skill-study.md` and the `runs/` records, checked by `python3 tools/check_run_record.py runs/`.
 - `examples/`: a working skill and a working pack, both run end to end by `bash examples/run.sh` against a scratch copy of the tree.
 - Tests that run the real command lines: every shipped script's failure modes, and install, uninstall and doctor.
+- Published to PyPI on 9 Dec 2026: `pip install sigilpack` installs the CLI and the entries under `sigilpack/tree/`. From the next release on, a tag push publishes through Trusted Publishing, so no API token is stored in the repository or in CI.
 - Documentation: `docs/cli.md` for every command and exit code, `CONTRIBUTING.md` with the review bar, `SECURITY.md` with what the permission model does and does not guarantee, `CODE_OF_CONDUCT.md`, `docs/decisions.md`, `docs/releasing.md`, and `docs/README.md` as the index the validator keeps honest.
 
 ### Fixed
