@@ -151,13 +151,23 @@ def render_md(payload):
     rows = []
     for s in payload["skills"]:
         refs = ", ".join(f"`{r['path']}` {r['chars']}" for r in s["references"]) or "none"
+        load = s["cost_body_only"]
         rows.append((f"`{s['name']}`", s["description"]["chars"], s["body"]["chars"], s["body"]["lines"],
-                     s["cost_body_only"], s["cost_with_all_references"], refs, s["round_trips"]["total"],
+                     load, math.ceil(load / TOKENS_DIVISOR), math.ceil(load / TOKENS_WORST),
+                     s["cost_with_all_references"], refs, s["round_trips"]["total"],
                      s["measurement_status"]))
-    lines.append(_table(rows, ["Entry", "Desc chars", "Body chars", "Body lines", "Desc+body",
-                               "With all refs", "References (chars)", "Round-trips", "Measured"]))
+    lines.append(_table(rows, ["Entry", "Desc chars", "Body chars", "Body lines", "Loaded chars",
+                               "Tokens /4", "Tokens /3", "With all refs", "References (chars)",
+                               "Round-trips", "Measured"]))
     lines += ["", "Round-trips are one turn per numbered procedure step, per command the body names, and per "
-                  "reference it opens. That is the procedure's own count, not a claim about what a model will do.", ""]
+                  "reference it opens. That is the procedure's own count, not a claim about what a model will do.", "",
+              "**Loaded** is the description plus the body: what a host holds in context once the entry triggers. "
+              "**Tokens** are that figure divided by the stated divisor, with the pessimistic divisor beside it, "
+              "because no tokenizer ran here. **With all refs** is the whole entry, which no host reads at load: "
+              "references are opened on demand, and that column exists to show what the entry costs if a reader "
+              "follows every path in it.", "",
+              "The baseline is the empty entry: a skill with a description and no body. Every number above is "
+              "measured against that, so a reader can see what the prose buys and what the structure costs.", ""]
 
     lines += ["## What a target costs", "",
               "Characters of the artefact each host reads, per entry.", ""]

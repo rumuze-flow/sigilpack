@@ -8,24 +8,28 @@ Units: characters of the emitted text, bytes on disk, lines. A token figure is c
 
 ## What one entry costs
 
-| Entry | Desc chars | Body chars | Body lines | Desc+body | With all refs | References (chars) | Round-trips | Measured |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `pdf-documents` | 216 | 2584 | 42 | 2800 | 5073 | `references/operations.md` 1322, `references/forms.md` 951 | 11 | unmeasured |
-| `skill-authoring` | 256 | 4003 | 69 | 4259 | 8015 | `references/budgets.md` 2012, `references/field-matrix.md` 1744 | 11 | unmeasured |
-| `threat-model` | 200 | 4023 | 41 | 4223 | 7409 | `references/stride-questions.md` 3186 | 10 | unmeasured |
-| `secure-code-review` | 181 | 4336 | 39 | 4517 | 8396 | `references/cwe-hotspots.md` 3879 | 9 | unmeasured |
-| `appsec-verify` | 206 | 3783 | 39 | 3989 | 7154 | `references/asvs-worksheet.md` 3165 | 8 | unmeasured |
-| `web-pentest` | 185 | 4069 | 42 | 4254 | 6992 | `references/wstg-test-plan.md` 2738 | 9 | unmeasured |
-| `api-security` | 191 | 3958 | 40 | 4149 | 4149 | none | 8 | unmeasured |
-| `supply-chain` | 204 | 4342 | 45 | 4546 | 6909 | `references/ssdf-checks.md` 2363 | 10 | unmeasured |
-| `cloud-iac` | 210 | 4323 | 40 | 4533 | 4533 | none | 8 | unmeasured |
-| `detection-logging` | 179 | 3875 | 39 | 4054 | 4054 | none | 8 | unmeasured |
-| `incident-response` | 183 | 4089 | 44 | 4272 | 7234 | `references/severity-and-evidence.md` 2962 | 9 | unmeasured |
-| `vuln-triage` | 196 | 4096 | 43 | 4292 | 4292 | none | 9 | unmeasured |
-| `ai-agent-security` | 217 | 4714 | 42 | 4931 | 8375 | `references/llm-and-agentic-map.md` 3444 | 10 | unmeasured |
-| `secure-sdlc` | 291 | 3813 | 41 | 4104 | 6330 | `references/gates.md` 2226 | 8 | unmeasured |
+| Entry | Desc chars | Body chars | Body lines | Loaded chars | Tokens /4 | Tokens /3 | With all refs | References (chars) | Round-trips | Measured |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `pdf-documents` | 216 | 2584 | 42 | 2800 | 700 | 934 | 5073 | `references/operations.md` 1322, `references/forms.md` 951 | 11 | unmeasured |
+| `skill-authoring` | 256 | 4003 | 69 | 4259 | 1065 | 1420 | 8015 | `references/budgets.md` 2012, `references/field-matrix.md` 1744 | 11 | unmeasured |
+| `threat-model` | 200 | 4023 | 41 | 4223 | 1056 | 1408 | 7409 | `references/stride-questions.md` 3186 | 10 | unmeasured |
+| `secure-code-review` | 181 | 4336 | 39 | 4517 | 1130 | 1506 | 8396 | `references/cwe-hotspots.md` 3879 | 9 | unmeasured |
+| `appsec-verify` | 206 | 3783 | 39 | 3989 | 998 | 1330 | 7154 | `references/asvs-worksheet.md` 3165 | 8 | unmeasured |
+| `web-pentest` | 185 | 4069 | 42 | 4254 | 1064 | 1418 | 6992 | `references/wstg-test-plan.md` 2738 | 9 | unmeasured |
+| `api-security` | 191 | 3958 | 40 | 4149 | 1038 | 1383 | 4149 | none | 8 | unmeasured |
+| `supply-chain` | 204 | 4342 | 45 | 4546 | 1137 | 1516 | 6909 | `references/ssdf-checks.md` 2363 | 10 | unmeasured |
+| `cloud-iac` | 210 | 4323 | 40 | 4533 | 1134 | 1511 | 4533 | none | 8 | unmeasured |
+| `detection-logging` | 179 | 3875 | 39 | 4054 | 1014 | 1352 | 4054 | none | 8 | unmeasured |
+| `incident-response` | 183 | 4089 | 44 | 4272 | 1068 | 1424 | 7234 | `references/severity-and-evidence.md` 2962 | 9 | unmeasured |
+| `vuln-triage` | 196 | 4096 | 43 | 4292 | 1073 | 1431 | 4292 | none | 9 | unmeasured |
+| `ai-agent-security` | 217 | 4714 | 42 | 4931 | 1233 | 1644 | 8375 | `references/llm-and-agentic-map.md` 3444 | 10 | unmeasured |
+| `secure-sdlc` | 291 | 3813 | 41 | 4104 | 1026 | 1368 | 6330 | `references/gates.md` 2226 | 8 | unmeasured |
 
 Round-trips are one turn per numbered procedure step, per command the body names, and per reference it opens. That is the procedure's own count, not a claim about what a model will do.
+
+**Loaded** is the description plus the body: what a host holds in context once the entry triggers. **Tokens** are that figure divided by the stated divisor, with the pessimistic divisor beside it, because no tokenizer ran here. **With all refs** is the whole entry, which no host reads at load: references are opened on demand, and that column exists to show what the entry costs if a reader follows every path in it.
+
+The baseline is the empty entry: a skill with a description and no body. Every number above is measured against that, so a reader can see what the prose buys and what the structure costs.
 
 ## What a target costs
 
