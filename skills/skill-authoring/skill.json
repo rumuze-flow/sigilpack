@@ -1,0 +1,43 @@
+{
+  "name": "skill-authoring",
+  "description": "Write or revise an entry for this library: the description formula, the credit budgets, the permission block and the check. Use when adding a skill, shortening one that is too long, or reviewing one before it ships. Not for studying another vendor's skill.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "status": "draft",
+  "owner": "sigilpack",
+  "targets": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "gemini-cli",
+    "agents"
+  ],
+  "runtime": {
+    "interpreter": "python3",
+    "packages": [],
+    "system": [],
+    "network": false,
+    "notes": "none: the check runs the repo validator, which uses the Python standard library only"
+  },
+  "permissions": {
+    "filesystem": "read",
+    "network": false,
+    "exec": [
+      "python3 tools/validate.py"
+    ],
+    "credentials": [],
+    "justification": ""
+  },
+  "references": [
+    "references/budgets.md",
+    "references/field-matrix.md"
+  ],
+  "check": "python3 ../../tools/validate.py",
+  "measurement": {
+    "status": "unmeasured",
+    "method": "run the same authoring request with and without the skill and compare the number of tool calls and the reviewer's corrections",
+    "with": "",
+    "without": "",
+    "date": ""
+  }
+}
