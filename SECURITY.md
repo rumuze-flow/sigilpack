@@ -35,7 +35,7 @@ Each guarantee below is enforced by `sigilpack/validate.py` and runs in CI, so i
 ## What it does not guarantee
 
 - **No sandbox.** The repo declares what an entry needs; the host decides whether to grant it. Nothing here restricts what a granted entry does at runtime.
-- **The contract is checked, not the body.** A body that contradicts its own permissions passes today. This is the next check worth writing, and it is listed as a gap in `docs/security.md` rather than implied to be covered.
+- **The body check is mechanical.** A body that instructs a URL fetch, a package install, a secret read or a path write fails the build unless its contract declares it, and `sigilpack doctor` runs the same check against what is installed. It does not catch the same action described in prose. The shipped bodies contain none of the four today, so the permission block is a promise the library does not yet exercise; `docs/security.md` says what that means.
 - **No signing and no checksums.** An emitted tree is not verified after it leaves this repository. A tag and an artifact are the plan, not the current state.
 - **The emitted trees are instructions, not code review.** `PERMISSIONS.md` tells a reviewer what to look at. It does not tell them the entry is safe.
 - **Third-party packages are outside this repo.** `pypdf`, `pdfplumber`, `reportlab` and `pdf2image` are declared by the entries that need them; their own security is theirs.

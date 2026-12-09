@@ -108,7 +108,7 @@ Every flag, every exit code, and what each doctor check verifies: [`docs/cli.md`
 ## The honest limits
 
 - **No pass rates.** Fourteen entries, zero measured. `sigilpack bench run` needs `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`; without one it exits 77 and names the variable. Every entry says `unmeasured` in its contract, its `PERMISSIONS.md` and its emitted metadata.
-- **The validator reads the contract, not the body.** A body that contradicts its own permissions passes today. That check is the next one worth writing.
+- **The body check is mechanical.** A body that instructs a URL fetch, a package install, a secret read or a path write fails the build unless its contract declares it. A body that describes the same action in prose still passes, so reading the body stays the reviewer's job.
 - **No sandbox, no signing, no checksums.** The repository states what an entry needs; the host decides whether to give it. Nothing verifies an emitted tree after it leaves here.
 - **The package installs entries; it does not build them.** `emit`, `validate`, `measure`, `rename` and `bench` need a checkout and exit 2 with a message when there is none.
 - **One host manifest is unconfirmed.** `gemini-extension.json` carries the three fields we could verify. The schema is not published, so the validator reports `warn` rather than `ok`.

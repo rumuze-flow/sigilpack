@@ -29,7 +29,7 @@ Each guarantee below is enforced by the validator and runs in CI, so it holds fo
 ## What it does not guarantee
 
 - **No sandbox.** The repository declares what an entry needs; the host decides whether to grant it. Nothing here restricts what a granted entry does at runtime.
-- **The contract is checked, not the body.** A body that contradicts its own declared permissions passes today. That check is the next one worth writing, and it is listed as a gap rather than implied to be covered.
+- **The body check is mechanical.** A URL fetch, a package install, a secret read or a path write named in a body fails the build unless the contract declares it. The shipped bodies contain none of the four today, so the permission block is a promise nothing in the library exercises in either direction. A body that describes the same action in prose is not caught.
 - **No signing and no checksums.** An emitted tree is not verified after it leaves the repository.
 - **The emitted trees are instructions, not code review.** `PERMISSIONS.md` tells a reviewer what to look at. It does not tell them the entry is safe.
 - **Third-party packages are outside the repository.** `pypdf`, `pdfplumber`, `reportlab` and `pdf2image` are declared by the entries that need them; their own security is theirs.

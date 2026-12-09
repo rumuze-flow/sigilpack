@@ -46,7 +46,7 @@ Python {{python_floor}} or newer, no dependencies. From a checkout instead, `pip
 
 <ul class="grid">
 <li class="card"><h3>No pass rates</h3><p>{{measured}} of {{entries}} entries are measured. The bench needs <code>ANTHROPIC_API_KEY</code> or <code>OPENAI_API_KEY</code>, and without one it refuses to invent a figure. Every entry prints <code>unmeasured</code> in its own contract.</p></li>
-<li class="card"><h3>The contract is checked, not the body</h3><p>A body that contradicts its own declared permissions passes today. That check is the next one worth writing, and it is listed as a gap rather than implied to be covered.</p></li>
+<li class="card"><h3>The body check is mechanical</h3><p>A body that instructs a URL fetch, a package install, a secret read or a path write fails the build unless its contract declares it. Prose that describes the same action is not caught, and the shipped bodies contain none of the four.</p></li>
 <li class="card"><h3>No sandbox, no signing</h3><p>The repository declares what an entry needs; the host decides whether to grant it. Nothing verifies an emitted tree after it leaves here.</p></li>
 <li class="card"><h3>One manifest is unconfirmed</h3><p><code>gemini-extension.json</code> carries the three fields that could be verified. The schema is not published, so the validator reports <code>warn</code> rather than <code>ok</code>.</p></li>
 <li class="card"><h3>Small</h3><p>One maintainer, {{entries}} entries, no external contributors yet. The bar a contribution has to clear is in <code>CONTRIBUTING.md</code>, and it is not lowered for this page.</p></li>
