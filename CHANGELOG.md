@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Nothing yet.
 
+## [0.1.2] - 2026-12-09
+
+The description fix 0.1.1 started, finished. No format, no command and no emitted shape changed.
+
+### Fixed
+
+- The published description still said `install` "skips any entry whose declared packages are missing", which reads
+  as skipping the PDF entry when only its optional OCR pieces are absent. It now says what the code does: a missing
+  required package or binary skips an entry with the reason and the `pip install` line, and a missing optional piece
+  never skips one.
+- The install section leads with `pip install sigilpack` instead of a checkout, and names no version, so the page a
+  stranger lands on opens with the command they can actually run. `sigilpack version`, not `sigilpack --version`: the
+  CLI takes a subcommand and has no such flag.
+
 ## [0.1.1] - 2026-12-09
 
 A copy fix and a description fix. No format, no command and no emitted shape changed.

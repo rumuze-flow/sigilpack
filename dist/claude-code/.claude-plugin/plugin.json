@@ -1,7 +1,7 @@
 {
   "name": "sigilpack",
   "description": "Portable agent skills: one source, every host, checked before it ships.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": {
     "name": "Rumuz"
   },
