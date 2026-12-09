@@ -1,0 +1,10 @@
+{
+  "name": "sigilpack",
+  "slug": "sigilpack",
+  "package": "sigilpack",
+  "script": "sigilpack",
+  "repo": "https://github.com/rumuze-flow/sigilpack",
+  "license": "Apache-2.0",
+  "tagline": "One source tree per skill, emitted into every host's shape, checked before it ships.",
+  "name_note": "The project name lives here and nowhere else that matters: the CLI, the emitted metadata and the emitter's source prefix all read this file. `python3 tools/rename.py --check` lists every file that still mentions it."
+}
