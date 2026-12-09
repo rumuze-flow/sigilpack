@@ -48,7 +48,7 @@ Writes the entries into the directory a host loads skills from.
 
 Detection looks for `CLAUDE.md` and `.claude/` (claude-code), `AGENTS.md` and `.agents/` (codex, agents), `.gemini/` and `GEMINI.md` (gemini-cli), `.antigravity/` (antigravity). More than one match, or none, is a usage error that names the choices rather than a guess.
 
-An entry whose declared `runtime.packages` or `runtime.system` is not present here is skipped, and the reason is printed with the `pip install` line. `--all` installs it anyway. If every selected entry is skipped, nothing is written and the command exits 1, naming what each one is missing.
+An entry whose declared `runtime.packages` or `runtime.system` is not present here is skipped, and the reason is printed with the `pip install` line. Only a required dependency skips anything; see the optional rule below. `--all` installs it anyway. If every selected entry is skipped, nothing is written and the command exits 1, naming what each one is missing.
 
 A dependency the entry declares under `runtime.optional` never skips anything. The entry is installed and one `note` line names what is missing and what still works, so an entry that can do most of its job without an extra stays available instead of disappearing.
 

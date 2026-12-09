@@ -48,7 +48,7 @@ sigilpack install               # writes into .claude/skills or .agents/skills
 sigilpack uninstall             # removes exactly what install wrote
 ```
 
-`install` skips any entry whose declared packages are missing here and prints the `pip install` line, because an entry that installs and cannot run is worse than one that is not there. `--all` installs it anyway. `doctor` exits 1 when an entry cannot run, so a script can gate on it.
+`install` skips any entry missing a required package or binary here and prints the `pip install` line, because an entry that installs and cannot run is worse than one that is not there. A missing optional piece never skips an entry: it installs, and one note says what still works without it. `--all` installs it anyway. `doctor` exits 1 when an entry cannot run, so a script can gate on it.
 
 ## One real run
 
