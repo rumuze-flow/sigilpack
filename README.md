@@ -28,6 +28,8 @@ python3 -m sigilpack doctor
 
 ## Quickstart
 
+Get the `sigilpack` command first: `pip install -e .` in the checkout you just cloned (or `pip install sigilpack` once 0.1.0 is on PyPI). Then, in the project you want the skills in:
+
 ```bash
 cd ~/my-project                 # a project that already uses Claude Code, Codex, Gemini CLI, Antigravity or AGENTS.md
 sigilpack doctor                # what this machine is missing, and which host it found
