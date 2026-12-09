@@ -93,9 +93,10 @@ def _ask(provider, model, system, prompt, timeout=120):
     request = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method="POST")
     with urllib.request.urlopen(request, timeout=timeout) as response:
         data = json.loads(response.read().decode())
+    meta = {"model_reported": data.get("model"), "usage": data.get("usage") or {}}
     if provider == "anthropic":
-        return "".join(block.get("text", "") for block in data.get("content", []))
-    return data["choices"][0]["message"]["content"]
+        return "".join(block.get("text", "") for block in data.get("content", [])), meta
+    return data["choices"][0]["message"]["content"], meta
 
 
 def run(provider, model, mode="both", dry_run=False, limit=None, out=None):
@@ -123,13 +124,20 @@ def run(provider, model, mode="both", dry_run=False, limit=None, out=None):
             if dry_run:
                 text = "\n".join(task.get("required_sections") or []) + "\n" + " ".join(
                     str(c.get("value", "")) for c in task.get("checks") or [])
+                meta = {"model_reported": None, "usage": {}}
             else:
-                text = _ask(provider, model, system, task["prompt"])
+                text, meta = _ask(provider, model, system, task["prompt"])
             passed, failed = _score(text, task)
+            # The output is the evidence. A pass rate with the transcript thrown
+            # away is a number nobody can check.
             results.append({"task": task["id"], "skill": task["skill"], "mode": m,
+                            "prompt": task["prompt"],
                             "passed": len(passed), "failed": len(failed),
                             "checks_passed": passed, "checks_failed": failed,
-                            "chars": len(text)})
+                            "chars": len(text),
+                            "output": text,
+                            "model_reported": meta.get("model_reported"),
+                            "usage": meta.get("usage")})
         print(f"{task['id']:34} {task['skill']:22} scored", flush=True)
 
     summary = {}

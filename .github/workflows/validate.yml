@@ -20,6 +20,8 @@ jobs:
         run: python3 tools/check_run_record.py runs/
       - name: the numbers page matches the tree
         run: python3 -m sigilpack measure --check
+      - name: the results page matches the runs on disk
+        run: python3 tools/build_results.py --check
       - name: the task set covers every entry
         run: python3 -m sigilpack bench plan
       - name: the bench refuses to invent a number without a key
