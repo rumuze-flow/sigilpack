@@ -28,16 +28,20 @@
     "runtime": {
       "interpreter": "python3",
       "network": false,
-      "notes": "text, merge, split, rotate and info need pypdf alone; tables need pdfplumber; creating a PDF needs reportlab; OCR needs pdf2image plus poppler and tesseract",
+      "notes": "text, merge, split, rotate and info need pypdf alone; tables need pdfplumber; creating a PDF needs reportlab; OCR needs pdf2image plus poppler and tesseract, which are optional: without them the entry installs and everything except OCR works",
+      "optional": {
+        "packages": [],
+        "system": [
+          "poppler-utils (pdftoppm), OCR path only",
+          "tesseract, OCR path only"
+        ]
+      },
       "packages": [
         "pypdf>=4.0",
         "pdfplumber>=0.11",
         "reportlab>=4.0"
       ],
-      "system": [
-        "poppler-utils (pdftoppm), OCR path only",
-        "tesseract, OCR path only"
-      ]
+      "system": []
     },
     "status": "draft",
     "targets": [

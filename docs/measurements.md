@@ -33,7 +33,7 @@ Characters of the artefact each host reads, per entry.
 
 | Entry | claude-code | codex | antigravity | gemini-cli | agents |
 | --- | --- | --- | --- | --- | --- |
-| `pdf-documents` | 3409 | 3403 | 3409 | 3408 | 3404 |
+| `pdf-documents` | 3334 | 3328 | 3334 | 3333 | 3329 |
 | `skill-authoring` | 4760 | 4754 | 4760 | 4759 | 4755 |
 | `threat-model` | 4818 | 4812 | 4818 | 4817 | 4813 |
 | `secure-code-review` | 5118 | 5112 | 5118 | 5117 | 5113 |

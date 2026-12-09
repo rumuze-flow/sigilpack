@@ -2,7 +2,7 @@
 name: "pdf-documents"
 description: "Read, extract, merge, split, rotate, fill or OCR PDF files. Use when a task involves a .pdf file, form filling, scanned pages, or producing a PDF. Not for editing a PDF's visual layout or for converting Office files."
 license: "Apache-2.0"
-compatibility: "python3; packages: pypdf>=4.0, pdfplumber>=0.11, reportlab>=4.0; system: poppler-utils (pdftoppm), OCR path only, tesseract, OCR path only; network: no"
+compatibility: "python3; packages: pypdf>=4.0, pdfplumber>=0.11, reportlab>=4.0; network: no"
 metadata:
   sigilpack.version: "0.1.0"
   sigilpack.owner: "sigilpack"

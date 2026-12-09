@@ -482,11 +482,11 @@
         "measurement_status": "unmeasured",
         "emitted": {
           "target": "claude-code",
-          "skill_md_chars": 3409,
-          "frontmatter_chars": 819,
+          "skill_md_chars": 3334,
+          "frontmatter_chars": 744,
           "body_chars": 2590,
-          "permissions_md_chars": 863,
-          "sidecar_chars": 1699
+          "permissions_md_chars": 887,
+          "sidecar_chars": 1864
         }
       },
       {
@@ -1028,11 +1028,11 @@
         "measurement_status": "unmeasured",
         "emitted": {
           "target": "codex",
-          "skill_md_chars": 3403,
-          "frontmatter_chars": 813,
+          "skill_md_chars": 3328,
+          "frontmatter_chars": 738,
           "body_chars": 2590,
-          "permissions_md_chars": 863,
-          "sidecar_chars": 1693
+          "permissions_md_chars": 887,
+          "sidecar_chars": 1858
         }
       },
       {
@@ -1574,11 +1574,11 @@
         "measurement_status": "unmeasured",
         "emitted": {
           "target": "antigravity",
-          "skill_md_chars": 3409,
-          "frontmatter_chars": 819,
+          "skill_md_chars": 3334,
+          "frontmatter_chars": 744,
           "body_chars": 2590,
-          "permissions_md_chars": 863,
-          "sidecar_chars": 1699
+          "permissions_md_chars": 887,
+          "sidecar_chars": 1864
         }
       },
       {
@@ -2120,11 +2120,11 @@
         "measurement_status": "unmeasured",
         "emitted": {
           "target": "gemini-cli",
-          "skill_md_chars": 3408,
-          "frontmatter_chars": 818,
+          "skill_md_chars": 3333,
+          "frontmatter_chars": 743,
           "body_chars": 2590,
-          "permissions_md_chars": 863,
-          "sidecar_chars": 1698
+          "permissions_md_chars": 887,
+          "sidecar_chars": 1863
         }
       },
       {
@@ -2666,11 +2666,11 @@
         "measurement_status": "unmeasured",
         "emitted": {
           "target": "agents",
-          "skill_md_chars": 3404,
-          "frontmatter_chars": 814,
+          "skill_md_chars": 3329,
+          "frontmatter_chars": 739,
           "body_chars": 2590,
-          "permissions_md_chars": 863,
-          "sidecar_chars": 1694
+          "permissions_md_chars": 887,
+          "sidecar_chars": 1859
         }
       },
       {
