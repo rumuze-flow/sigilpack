@@ -1,0 +1,39 @@
+{
+  "name": "vuln-triage",
+  "description": "Decide what to fix first using CVSS v4.0, EPSS and the KEV catalog instead of a raw score list. Use on scanner output, a CVE list, a dependency alert, or when someone asks what to patch this week.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "status": "draft",
+  "owner": "rumuze-flow",
+  "targets": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "gemini-cli",
+    "agents"
+  ],
+  "runtime": {
+    "interpreter": "any model, no code shipped with the entry",
+    "packages": [],
+    "network": true,
+    "notes": "tools: read, write; network: read-only lookups for a CVE id; approval: any network call, any write"
+  },
+  "permissions": {
+    "filesystem": "read-write",
+    "network": true,
+    "exec": [
+      "scripts/priority.py"
+    ],
+    "credentials": [],
+    "justification": "reads scanner output, asset inventory, exposure facts; writes docs/security/triage.md; network read-only lookups for a CVE id: api.first.org, www.cisa.gov, nvd.nist.gov"
+  },
+  "references": [],
+  "check": "python3 ../../check_pack.py --skill vuln-triage",
+  "measurement": {
+    "status": "unmeasured",
+    "method": "run the same review task twice, once with the skill available and once without, and compare tool calls and the reviewer's corrections",
+    "with": "",
+    "without": "",
+    "date": ""
+  }
+}

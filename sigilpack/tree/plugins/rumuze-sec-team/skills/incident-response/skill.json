@@ -1,0 +1,41 @@
+{
+  "name": "incident-response",
+  "description": "Triage, preserve evidence, contain and review a security incident on NIST SP 800-61r3. Use when an alert fired, a secret leaked, or someone suspects a system is compromised right now.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "status": "draft",
+  "owner": "rumuze-flow",
+  "targets": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "gemini-cli",
+    "agents"
+  ],
+  "runtime": {
+    "interpreter": "any model, no code shipped with the entry",
+    "packages": [],
+    "network": true,
+    "notes": "tools: read, write, shell; network: only to the systems being contained, as authorized; approval: any containment action, any write, any outbound message"
+  },
+  "permissions": {
+    "filesystem": "read-write",
+    "network": true,
+    "exec": [
+      "scripts/timeline.py"
+    ],
+    "credentials": [],
+    "justification": "reads logs, alerts, config, the affected systems as authorized; writes docs/security/incidents/<date>-<slug>.md; network only the systems being contained, as authorized"
+  },
+  "references": [
+    "references/severity-and-evidence.md"
+  ],
+  "check": "python3 ../../check_pack.py --skill incident-response",
+  "measurement": {
+    "status": "unmeasured",
+    "method": "run the same review task twice, once with the skill available and once without, and compare tool calls and the reviewer's corrections",
+    "with": "",
+    "without": "",
+    "date": ""
+  }
+}

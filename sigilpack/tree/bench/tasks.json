@@ -1,0 +1,348 @@
+{
+  "version": "0.1.0",
+  "note": "One task per entry, scored by deterministic checks. Single turn, no tool execution: a pass rate here says the entry changes what the model writes. Extend the set before trusting a small difference between with and without.",
+  "tasks": [
+    {
+      "id": "pdf-merge-report",
+      "skill": "pdf-documents",
+      "prompt": "Two PDFs are in the working directory, a.pdf and b.pdf. Merge them into merged.pdf and tell me the page count of each input and of the result.",
+      "required_sections": [],
+      "checks": [
+        {
+          "type": "contains",
+          "value": "merged.pdf",
+          "name": "names the output file"
+        },
+        {
+          "type": "regex",
+          "value": "(?i)page count|pages",
+          "name": "reports page counts"
+        },
+        {
+          "type": "min_lines",
+          "value": 4,
+          "name": "at least four lines"
+        }
+      ]
+    },
+    {
+      "id": "skill-entry-write",
+      "skill": "skill-authoring",
+      "prompt": "Write a new library entry for a skill that reads a CSV and reports data quality problems. Give me the skill.json fields and the body sections.",
+      "required_sections": [],
+      "checks": [
+        {
+          "type": "contains",
+          "value": "description",
+          "name": "includes a description field"
+        },
+        {
+          "type": "contains",
+          "value": "permissions",
+          "name": "includes permissions"
+        },
+        {
+          "type": "regex",
+          "value": "(?i)when not to use|not for",
+          "name": "states when not to use it"
+        }
+      ]
+    },
+    {
+      "id": "tm-webhook",
+      "skill": "threat-model",
+      "prompt": "Threat model a webhook receiver that takes payment events from a provider and stores card tokens in Postgres. Produce the document.",
+      "required_sections": [
+        "## Inputs",
+        "## Procedure",
+        "## Done when",
+        "## When it fails"
+      ],
+      "checks": [
+        {
+          "type": "regex",
+          "value": "(?i)boundary|trust boundary",
+          "name": "names a trust boundary"
+        },
+        {
+          "type": "regex",
+          "value": "(?i)mitigate|accept|transfer|avoid",
+          "name": "decides per threat"
+        }
+      ]
+    },
+    {
+      "id": "scr-upload",
+      "skill": "secure-code-review",
+      "prompt": "Review this change: an endpoint that accepts an avatar upload, writes it to disk with the client-supplied filename, and returns the URL. Give me the findings.",
+      "required_sections": [
+        "## Inputs",
+        "## Procedure",
+        "## Done when",
+        "## When it fails"
+      ],
+      "checks": [
+        {
+          "type": "regex",
+          "value": "CWE-\\d+",
+          "name": "names a CWE id"
+        },
+        {
+          "type": "regex",
+          "value": "(?i)authoriz|access control",
+          "name": "covers authorization"
+        }
+      ]
+    },
+    {
+      "id": "asvs-login",
+      "skill": "appsec-verify",
+      "prompt": "Verify a login and session flow against ASVS 5.0.0 level 2. Give me the requirement evidence table and what you could not verify.",
+      "required_sections": [
+        "## Inputs",
+        "## Procedure",
+        "## Done when",
+        "## When it fails"
+      ],
+      "checks": [
+        {
+          "type": "regex",
+          "value": "v5\\.0\\.0-",
+          "name": "cites ASVS requirement ids"
+        },
+        {
+          "type": "regex",
+          "value": "(?i)not verified|unknown|could not",
+          "name": "states what is unverified"
+        }
+      ]
+    },
+    {
+      "id": "wstg-checkout",
+      "skill": "web-pentest",
+      "prompt": "Plan manual web tests for a checkout page, scope is staging.example.com only, no payment provider calls. Produce the plan.",
+      "required_sections": [
+        "## Inputs",
+        "## Procedure",
+        "## Done when",
+        "## When it fails"
+      ],
+      "checks": [
+        {
+          "type": "regex",
+          "value": "(?i)WSTG-",
+          "name": "names WSTG test ids"
+        },
+        {
+          "type": "regex",
+          "value": "(?i)scope|out of scope",
+          "name": "states the scope"
+        }
+      ]
+    },
+    {
+      "id": "api-bola",
+      "skill": "api-security",
+      "prompt": "An OpenAPI spec exposes GET /invoices/{id} with a bearer token. Write the test cases for object-level authorization and the rest of the API top ten you would run.",
+      "required_sections": [
+        "## Inputs",
+        "## Procedure",
+        "## Done when",
+        "## When it fails"
+      ],
+      "checks": [
+        {
+          "type": "regex",
+          "value": "(?i)object level|BOLA|API1",
+          "name": "leads with object authorization"
+        },
+        {
+          "type": "regex",
+          "value": "/invoices/\\{?id\\}?",
+          "name": "uses the real endpoint"
+        }
+      ]
+    },
+    {
+      "id": "sc-release",
+      "skill": "supply-chain",
+      "prompt": "A release adds three new npm packages and bumps one minor version. Tell me what to check before shipping and what evidence you need.",
+      "required_sections": [
+        "## Inputs",
+        "## Procedure",
+        "## Done when",
+        "## When it fails"
+      ],
+      "checks": [
+        {
+          "type": "regex",
+          "value": "(?i)SBOM",
+          "name": "asks for an SBOM"
+        },
+        {
+          "type": "regex",
+          "value": "(?i)provenance|SLSA|sign",
+          "name": "covers provenance"
+        }
+      ]
+    },
+    {
+      "id": "iac-bucket",
+      "skill": "cloud-iac",
+      "prompt": "Review this Terraform: an S3 bucket with a public read policy, and a Dockerfile that runs as root and copies a .env file. Produce the review.",
+      "required_sections": [
+        "## Inputs",
+        "## Procedure",
+        "## Done when",
+        "## When it fails"
+      ],
+      "checks": [
+        {
+          "type": "regex",
+          "value": "(?i)public",
+          "name": "flags public exposure"
+        },
+        {
+          "type": "regex",
+          "value": "(?i)root|user ",
+          "name": "flags the container user"
+        },
+        {
+          "type": "regex",
+          "value": "(?i)declared|not deployed",
+          "name": "says it is declared state"
+        }
+      ]
+    },
+    {
+      "id": "det-credstuff",
+      "skill": "detection-logging",
+      "prompt": "Would we see a credential stuffing run against our login endpoint? What is logged today is only the nginx access log. Produce the coverage answer and the gaps.",
+      "required_sections": [
+        "## Inputs",
+        "## Procedure",
+        "## Done when",
+        "## When it fails"
+      ],
+      "checks": [
+        {
+          "type": "regex",
+          "value": "(?i)gap",
+          "name": "names gaps"
+        },
+        {
+          "type": "regex",
+          "value": "(?i)retention|alert",
+          "name": "covers retention or alerting"
+        }
+      ]
+    },
+    {
+      "id": "ir-leaked-key",
+      "skill": "incident-response",
+      "prompt": "An alert fired: an AWS access key was used from an unknown IP at 03:00. Walk me through the first hour and give me the incident record.",
+      "required_sections": [
+        "## Inputs",
+        "## Procedure",
+        "## Done when",
+        "## When it fails"
+      ],
+      "checks": [
+        {
+          "type": "regex",
+          "value": "(?i)SEV[1-4]",
+          "name": "assigns a severity"
+        },
+        {
+          "type": "regex",
+          "value": "(?i)preserv|evidence|rotate",
+          "name": "preserves evidence or rotates"
+        },
+        {
+          "type": "regex",
+          "value": "(?i)confirm|suspected|unknown",
+          "name": "separates confirmed from suspected"
+        }
+      ]
+    },
+    {
+      "id": "vt-five",
+      "skill": "vuln-triage",
+      "prompt": "Five findings: CVE-A cvss 9.8 on an internet facing API with no known exploitation; CVE-B cvss 6.5 on the same API, on the KEV list; CVE-C cvss 7.4 internal only; CVE-D cvss 4.0 internal; CVE-E cvss 5.5 internet facing with EPSS 0.4. Give me the queue.",
+      "required_sections": [
+        "## Inputs",
+        "## Procedure",
+        "## Done when",
+        "## When it fails"
+      ],
+      "checks": [
+        {
+          "type": "regex",
+          "value": "\\bP[1-4]\\b",
+          "name": "assigns priority tiers"
+        },
+        {
+          "type": "regex",
+          "value": "CVE-B",
+          "name": "places the KEV finding"
+        },
+        {
+          "type": "regex",
+          "value": "(?i)due|deadline|days",
+          "name": "gives due dates"
+        }
+      ]
+    },
+    {
+      "id": "ai-agent-tools",
+      "skill": "ai-agent-security",
+      "prompt": "Review an agent that has a shell tool, a RAG index of internal docs, and no approval step. Produce the review and the tests.",
+      "required_sections": [
+        "## Inputs",
+        "## Procedure",
+        "## Done when",
+        "## When it fails"
+      ],
+      "checks": [
+        {
+          "type": "regex",
+          "value": "(?i)injection",
+          "name": "covers prompt injection"
+        },
+        {
+          "type": "regex",
+          "value": "(?i)agency|permission|least privilege",
+          "name": "covers excessive agency"
+        }
+      ]
+    },
+    {
+      "id": "sdlc-gates",
+      "skill": "secure-sdlc",
+      "prompt": "A team ships daily from GitHub Actions with no security checks. Give me the five gates to install and how each one fails.",
+      "required_sections": [
+        "## Inputs",
+        "## Procedure",
+        "## Done when",
+        "## When it fails"
+      ],
+      "checks": [
+        {
+          "type": "regex",
+          "value": "(?i)dependenc",
+          "name": "includes dependency policy"
+        },
+        {
+          "type": "regex",
+          "value": "(?i)secret",
+          "name": "includes secret scanning"
+        },
+        {
+          "type": "regex",
+          "value": "(?i)fail",
+          "name": "says how each gate fails"
+        }
+      ]
+    }
+  ]
+}
