@@ -1,0 +1,3670 @@
+{
+  "project": "sigilpack",
+  "version": "0.1.0",
+  "units": {
+    "chars": "UTF-8 characters of the emitted text",
+    "bytes": "bytes on disk",
+    "lines": "newline separated lines",
+    "tokens": "chars / 4, with a worst case at chars / 3"
+  },
+  "skills": [
+    {
+      "name": "pdf-documents",
+      "plugin": null,
+      "description": {
+        "chars": 216,
+        "bytes": 216
+      },
+      "body": {
+        "bytes": 2584,
+        "chars": 2584,
+        "lines": 42
+      },
+      "references": [
+        {
+          "path": "references/operations.md",
+          "chars": 1322,
+          "bytes": 1322,
+          "lines": 25
+        },
+        {
+          "path": "references/forms.md",
+          "chars": 951,
+          "bytes": 951,
+          "lines": 10
+        }
+      ],
+      "reference_chars_total": 2273,
+      "cost_body_only": 2800,
+      "cost_with_all_references": 5073,
+      "round_trips": {
+        "procedure_steps": 0,
+        "commands_named": 9,
+        "references_opened": 2,
+        "total": 11,
+        "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+      },
+      "measurement_status": "unmeasured"
+    },
+    {
+      "name": "skill-authoring",
+      "plugin": null,
+      "description": {
+        "chars": 256,
+        "bytes": 256
+      },
+      "body": {
+        "bytes": 4003,
+        "chars": 4003,
+        "lines": 69
+      },
+      "references": [
+        {
+          "path": "references/budgets.md",
+          "chars": 2012,
+          "bytes": 2012,
+          "lines": 22
+        },
+        {
+          "path": "references/field-matrix.md",
+          "chars": 1744,
+          "bytes": 1744,
+          "lines": 29
+        }
+      ],
+      "reference_chars_total": 3756,
+      "cost_body_only": 4259,
+      "cost_with_all_references": 8015,
+      "round_trips": {
+        "procedure_steps": 9,
+        "commands_named": 0,
+        "references_opened": 2,
+        "total": 11,
+        "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+      },
+      "measurement_status": "unmeasured"
+    },
+    {
+      "name": "threat-model",
+      "plugin": "rumuze-sec-team",
+      "description": {
+        "chars": 200,
+        "bytes": 200
+      },
+      "body": {
+        "bytes": 4039,
+        "chars": 4023,
+        "lines": 41
+      },
+      "references": [
+        {
+          "path": "references/stride-questions.md",
+          "chars": 3186,
+          "bytes": 3194,
+          "lines": 49
+        }
+      ],
+      "reference_chars_total": 3186,
+      "cost_body_only": 4223,
+      "cost_with_all_references": 7409,
+      "round_trips": {
+        "procedure_steps": 8,
+        "commands_named": 1,
+        "references_opened": 1,
+        "total": 10,
+        "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+      },
+      "measurement_status": "unmeasured"
+    },
+    {
+      "name": "secure-code-review",
+      "plugin": "rumuze-sec-team",
+      "description": {
+        "chars": 181,
+        "bytes": 181
+      },
+      "body": {
+        "bytes": 4348,
+        "chars": 4336,
+        "lines": 39
+      },
+      "references": [
+        {
+          "path": "references/cwe-hotspots.md",
+          "chars": 3879,
+          "bytes": 3879,
+          "lines": 54
+        }
+      ],
+      "reference_chars_total": 3879,
+      "cost_body_only": 4517,
+      "cost_with_all_references": 8396,
+      "round_trips": {
+        "procedure_steps": 8,
+        "commands_named": 0,
+        "references_opened": 1,
+        "total": 9,
+        "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+      },
+      "measurement_status": "unmeasured"
+    },
+    {
+      "name": "appsec-verify",
+      "plugin": "rumuze-sec-team",
+      "description": {
+        "chars": 206,
+        "bytes": 206
+      },
+      "body": {
+        "bytes": 3793,
+        "chars": 3783,
+        "lines": 39
+      },
+      "references": [
+        {
+          "path": "references/asvs-worksheet.md",
+          "chars": 3165,
+          "bytes": 3165,
+          "lines": 51
+        }
+      ],
+      "reference_chars_total": 3165,
+      "cost_body_only": 3989,
+      "cost_with_all_references": 7154,
+      "round_trips": {
+        "procedure_steps": 7,
+        "commands_named": 0,
+        "references_opened": 1,
+        "total": 8,
+        "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+      },
+      "measurement_status": "unmeasured"
+    },
+    {
+      "name": "web-pentest",
+      "plugin": "rumuze-sec-team",
+      "description": {
+        "chars": 185,
+        "bytes": 185
+      },
+      "body": {
+        "bytes": 4079,
+        "chars": 4069,
+        "lines": 42
+      },
+      "references": [
+        {
+          "path": "references/wstg-test-plan.md",
+          "chars": 2738,
+          "bytes": 2738,
+          "lines": 50
+        }
+      ],
+      "reference_chars_total": 2738,
+      "cost_body_only": 4254,
+      "cost_with_all_references": 6992,
+      "round_trips": {
+        "procedure_steps": 8,
+        "commands_named": 0,
+        "references_opened": 1,
+        "total": 9,
+        "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+      },
+      "measurement_status": "unmeasured"
+    },
+    {
+      "name": "api-security",
+      "plugin": "rumuze-sec-team",
+      "description": {
+        "chars": 191,
+        "bytes": 191
+      },
+      "body": {
+        "bytes": 3968,
+        "chars": 3958,
+        "lines": 40
+      },
+      "references": [],
+      "reference_chars_total": 0,
+      "cost_body_only": 4149,
+      "cost_with_all_references": 4149,
+      "round_trips": {
+        "procedure_steps": 8,
+        "commands_named": 0,
+        "references_opened": 0,
+        "total": 8,
+        "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+      },
+      "measurement_status": "unmeasured"
+    },
+    {
+      "name": "supply-chain",
+      "plugin": "rumuze-sec-team",
+      "description": {
+        "chars": 204,
+        "bytes": 204
+      },
+      "body": {
+        "bytes": 4360,
+        "chars": 4342,
+        "lines": 45
+      },
+      "references": [
+        {
+          "path": "references/ssdf-checks.md",
+          "chars": 2363,
+          "bytes": 2363,
+          "lines": 31
+        }
+      ],
+      "reference_chars_total": 2363,
+      "cost_body_only": 4546,
+      "cost_with_all_references": 6909,
+      "round_trips": {
+        "procedure_steps": 8,
+        "commands_named": 1,
+        "references_opened": 1,
+        "total": 10,
+        "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+      },
+      "measurement_status": "unmeasured"
+    },
+    {
+      "name": "cloud-iac",
+      "plugin": "rumuze-sec-team",
+      "description": {
+        "chars": 210,
+        "bytes": 210
+      },
+      "body": {
+        "bytes": 4335,
+        "chars": 4323,
+        "lines": 40
+      },
+      "references": [],
+      "reference_chars_total": 0,
+      "cost_body_only": 4533,
+      "cost_with_all_references": 4533,
+      "round_trips": {
+        "procedure_steps": 8,
+        "commands_named": 0,
+        "references_opened": 0,
+        "total": 8,
+        "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+      },
+      "measurement_status": "unmeasured"
+    },
+    {
+      "name": "detection-logging",
+      "plugin": "rumuze-sec-team",
+      "description": {
+        "chars": 179,
+        "bytes": 179
+      },
+      "body": {
+        "bytes": 3887,
+        "chars": 3875,
+        "lines": 39
+      },
+      "references": [],
+      "reference_chars_total": 0,
+      "cost_body_only": 4054,
+      "cost_with_all_references": 4054,
+      "round_trips": {
+        "procedure_steps": 8,
+        "commands_named": 0,
+        "references_opened": 0,
+        "total": 8,
+        "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+      },
+      "measurement_status": "unmeasured"
+    },
+    {
+      "name": "incident-response",
+      "plugin": "rumuze-sec-team",
+      "description": {
+        "chars": 183,
+        "bytes": 183
+      },
+      "body": {
+        "bytes": 4099,
+        "chars": 4089,
+        "lines": 44
+      },
+      "references": [
+        {
+          "path": "references/severity-and-evidence.md",
+          "chars": 2962,
+          "bytes": 2962,
+          "lines": 44
+        }
+      ],
+      "reference_chars_total": 2962,
+      "cost_body_only": 4272,
+      "cost_with_all_references": 7234,
+      "round_trips": {
+        "procedure_steps": 7,
+        "commands_named": 1,
+        "references_opened": 1,
+        "total": 9,
+        "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+      },
+      "measurement_status": "unmeasured"
+    },
+    {
+      "name": "vuln-triage",
+      "plugin": "rumuze-sec-team",
+      "description": {
+        "chars": 196,
+        "bytes": 196
+      },
+      "body": {
+        "bytes": 4114,
+        "chars": 4096,
+        "lines": 43
+      },
+      "references": [],
+      "reference_chars_total": 0,
+      "cost_body_only": 4292,
+      "cost_with_all_references": 4292,
+      "round_trips": {
+        "procedure_steps": 8,
+        "commands_named": 1,
+        "references_opened": 0,
+        "total": 9,
+        "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+      },
+      "measurement_status": "unmeasured"
+    },
+    {
+      "name": "ai-agent-security",
+      "plugin": "rumuze-sec-team",
+      "description": {
+        "chars": 217,
+        "bytes": 217
+      },
+      "body": {
+        "bytes": 4734,
+        "chars": 4714,
+        "lines": 42
+      },
+      "references": [
+        {
+          "path": "references/llm-and-agentic-map.md",
+          "chars": 3444,
+          "bytes": 3444,
+          "lines": 39
+        }
+      ],
+      "reference_chars_total": 3444,
+      "cost_body_only": 4931,
+      "cost_with_all_references": 8375,
+      "round_trips": {
+        "procedure_steps": 9,
+        "commands_named": 0,
+        "references_opened": 1,
+        "total": 10,
+        "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+      },
+      "measurement_status": "unmeasured"
+    },
+    {
+      "name": "secure-sdlc",
+      "plugin": "rumuze-sec-team",
+      "description": {
+        "chars": 291,
+        "bytes": 291
+      },
+      "body": {
+        "bytes": 3825,
+        "chars": 3813,
+        "lines": 41
+      },
+      "references": [
+        {
+          "path": "references/gates.md",
+          "chars": 2226,
+          "bytes": 2226,
+          "lines": 31
+        }
+      ],
+      "reference_chars_total": 2226,
+      "cost_body_only": 4104,
+      "cost_with_all_references": 6330,
+      "round_trips": {
+        "procedure_steps": 7,
+        "commands_named": 0,
+        "references_opened": 1,
+        "total": 8,
+        "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+      },
+      "measurement_status": "unmeasured"
+    }
+  ],
+  "targets": {
+    "claude-code": [
+      {
+        "name": "pdf-documents",
+        "plugin": null,
+        "description": {
+          "chars": 216,
+          "bytes": 216
+        },
+        "body": {
+          "bytes": 2584,
+          "chars": 2584,
+          "lines": 42
+        },
+        "references": [
+          {
+            "path": "references/operations.md",
+            "chars": 1322,
+            "bytes": 1322,
+            "lines": 25
+          },
+          {
+            "path": "references/forms.md",
+            "chars": 951,
+            "bytes": 951,
+            "lines": 10
+          }
+        ],
+        "reference_chars_total": 2273,
+        "cost_body_only": 2800,
+        "cost_with_all_references": 5073,
+        "round_trips": {
+          "procedure_steps": 0,
+          "commands_named": 9,
+          "references_opened": 2,
+          "total": 11,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "claude-code",
+          "skill_md_chars": 3409,
+          "frontmatter_chars": 819,
+          "body_chars": 2590,
+          "permissions_md_chars": 863,
+          "sidecar_chars": 1699
+        }
+      },
+      {
+        "name": "skill-authoring",
+        "plugin": null,
+        "description": {
+          "chars": 256,
+          "bytes": 256
+        },
+        "body": {
+          "bytes": 4003,
+          "chars": 4003,
+          "lines": 69
+        },
+        "references": [
+          {
+            "path": "references/budgets.md",
+            "chars": 2012,
+            "bytes": 2012,
+            "lines": 22
+          },
+          {
+            "path": "references/field-matrix.md",
+            "chars": 1744,
+            "bytes": 1744,
+            "lines": 29
+          }
+        ],
+        "reference_chars_total": 3756,
+        "cost_body_only": 4259,
+        "cost_with_all_references": 8015,
+        "round_trips": {
+          "procedure_steps": 9,
+          "commands_named": 0,
+          "references_opened": 2,
+          "total": 11,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "claude-code",
+          "skill_md_chars": 4760,
+          "frontmatter_chars": 751,
+          "body_chars": 4009,
+          "permissions_md_chars": 641,
+          "sidecar_chars": 1412
+        }
+      },
+      {
+        "name": "threat-model",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 200,
+          "bytes": 200
+        },
+        "body": {
+          "bytes": 4039,
+          "chars": 4023,
+          "lines": 41
+        },
+        "references": [
+          {
+            "path": "references/stride-questions.md",
+            "chars": 3186,
+            "bytes": 3194,
+            "lines": 49
+          }
+        ],
+        "reference_chars_total": 3186,
+        "cost_body_only": 4223,
+        "cost_with_all_references": 7409,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 1,
+          "references_opened": 1,
+          "total": 10,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "claude-code",
+          "skill_md_chars": 4818,
+          "frontmatter_chars": 789,
+          "body_chars": 4029,
+          "permissions_md_chars": 760,
+          "sidecar_chars": 1411
+        }
+      },
+      {
+        "name": "secure-code-review",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 181,
+          "bytes": 181
+        },
+        "body": {
+          "bytes": 4348,
+          "chars": 4336,
+          "lines": 39
+        },
+        "references": [
+          {
+            "path": "references/cwe-hotspots.md",
+            "chars": 3879,
+            "bytes": 3879,
+            "lines": 54
+          }
+        ],
+        "reference_chars_total": 3879,
+        "cost_body_only": 4517,
+        "cost_with_all_references": 8396,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "claude-code",
+          "skill_md_chars": 5118,
+          "frontmatter_chars": 776,
+          "body_chars": 4342,
+          "permissions_md_chars": 759,
+          "sidecar_chars": 1373
+        }
+      },
+      {
+        "name": "appsec-verify",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 206,
+          "bytes": 206
+        },
+        "body": {
+          "bytes": 3793,
+          "chars": 3783,
+          "lines": 39
+        },
+        "references": [
+          {
+            "path": "references/asvs-worksheet.md",
+            "chars": 3165,
+            "bytes": 3165,
+            "lines": 51
+          }
+        ],
+        "reference_chars_total": 3165,
+        "cost_body_only": 3989,
+        "cost_with_all_references": 7154,
+        "round_trips": {
+          "procedure_steps": 7,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "claude-code",
+          "skill_md_chars": 4586,
+          "frontmatter_chars": 797,
+          "body_chars": 3789,
+          "permissions_md_chars": 771,
+          "sidecar_chars": 1407
+        }
+      },
+      {
+        "name": "web-pentest",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 185,
+          "bytes": 185
+        },
+        "body": {
+          "bytes": 4079,
+          "chars": 4069,
+          "lines": 42
+        },
+        "references": [
+          {
+            "path": "references/wstg-test-plan.md",
+            "chars": 2738,
+            "bytes": 2738,
+            "lines": 50
+          }
+        ],
+        "reference_chars_total": 2738,
+        "cost_body_only": 4254,
+        "cost_with_all_references": 6992,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "claude-code",
+          "skill_md_chars": 4847,
+          "frontmatter_chars": 772,
+          "body_chars": 4075,
+          "permissions_md_chars": 922,
+          "sidecar_chars": 1533
+        }
+      },
+      {
+        "name": "api-security",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 191,
+          "bytes": 191
+        },
+        "body": {
+          "bytes": 3968,
+          "chars": 3958,
+          "lines": 40
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4149,
+        "cost_with_all_references": 4149,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 0,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "claude-code",
+          "skill_md_chars": 4744,
+          "frontmatter_chars": 780,
+          "body_chars": 3964,
+          "permissions_md_chars": 890,
+          "sidecar_chars": 1466
+        }
+      },
+      {
+        "name": "supply-chain",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 204,
+          "bytes": 204
+        },
+        "body": {
+          "bytes": 4360,
+          "chars": 4342,
+          "lines": 45
+        },
+        "references": [
+          {
+            "path": "references/ssdf-checks.md",
+            "chars": 2363,
+            "bytes": 2363,
+            "lines": 31
+          }
+        ],
+        "reference_chars_total": 2363,
+        "cost_body_only": 4546,
+        "cost_with_all_references": 6909,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 1,
+          "references_opened": 1,
+          "total": 10,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "claude-code",
+          "skill_md_chars": 5141,
+          "frontmatter_chars": 793,
+          "body_chars": 4348,
+          "permissions_md_chars": 936,
+          "sidecar_chars": 1584
+        }
+      },
+      {
+        "name": "cloud-iac",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 210,
+          "bytes": 210
+        },
+        "body": {
+          "bytes": 4335,
+          "chars": 4323,
+          "lines": 40
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4533,
+        "cost_with_all_references": 4533,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 0,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "claude-code",
+          "skill_md_chars": 5122,
+          "frontmatter_chars": 793,
+          "body_chars": 4329,
+          "permissions_md_chars": 775,
+          "sidecar_chars": 1369
+        }
+      },
+      {
+        "name": "detection-logging",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 179,
+          "bytes": 179
+        },
+        "body": {
+          "bytes": 3887,
+          "chars": 3875,
+          "lines": 39
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4054,
+        "cost_with_all_references": 4054,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 0,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "claude-code",
+          "skill_md_chars": 4661,
+          "frontmatter_chars": 780,
+          "body_chars": 3881,
+          "permissions_md_chars": 823,
+          "sidecar_chars": 1396
+        }
+      },
+      {
+        "name": "incident-response",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 183,
+          "bytes": 183
+        },
+        "body": {
+          "bytes": 4099,
+          "chars": 4089,
+          "lines": 44
+        },
+        "references": [
+          {
+            "path": "references/severity-and-evidence.md",
+            "chars": 2962,
+            "bytes": 2962,
+            "lines": 44
+          }
+        ],
+        "reference_chars_total": 2962,
+        "cost_body_only": 4272,
+        "cost_with_all_references": 7234,
+        "round_trips": {
+          "procedure_steps": 7,
+          "commands_named": 1,
+          "references_opened": 1,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "claude-code",
+          "skill_md_chars": 4877,
+          "frontmatter_chars": 782,
+          "body_chars": 4095,
+          "permissions_md_chars": 971,
+          "sidecar_chars": 1613
+        }
+      },
+      {
+        "name": "vuln-triage",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 196,
+          "bytes": 196
+        },
+        "body": {
+          "bytes": 4114,
+          "chars": 4096,
+          "lines": 43
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4292,
+        "cost_with_all_references": 4292,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 1,
+          "references_opened": 0,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "claude-code",
+          "skill_md_chars": 4885,
+          "frontmatter_chars": 783,
+          "body_chars": 4102,
+          "permissions_md_chars": 910,
+          "sidecar_chars": 1510
+        }
+      },
+      {
+        "name": "ai-agent-security",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 217,
+          "bytes": 217
+        },
+        "body": {
+          "bytes": 4734,
+          "chars": 4714,
+          "lines": 42
+        },
+        "references": [
+          {
+            "path": "references/llm-and-agentic-map.md",
+            "chars": 3444,
+            "bytes": 3444,
+            "lines": 39
+          }
+        ],
+        "reference_chars_total": 3444,
+        "cost_body_only": 4931,
+        "cost_with_all_references": 8375,
+        "round_trips": {
+          "procedure_steps": 9,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 10,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "claude-code",
+          "skill_md_chars": 5536,
+          "frontmatter_chars": 816,
+          "body_chars": 4720,
+          "permissions_md_chars": 777,
+          "sidecar_chars": 1433
+        }
+      },
+      {
+        "name": "secure-sdlc",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 291,
+          "bytes": 291
+        },
+        "body": {
+          "bytes": 3825,
+          "chars": 3813,
+          "lines": 41
+        },
+        "references": [
+          {
+            "path": "references/gates.md",
+            "chars": 2226,
+            "bytes": 2226,
+            "lines": 31
+          }
+        ],
+        "reference_chars_total": 2226,
+        "cost_body_only": 4104,
+        "cost_with_all_references": 6330,
+        "round_trips": {
+          "procedure_steps": 7,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "claude-code",
+          "skill_md_chars": 4629,
+          "frontmatter_chars": 810,
+          "body_chars": 3819,
+          "permissions_md_chars": 771,
+          "sidecar_chars": 1481
+        }
+      }
+    ],
+    "codex": [
+      {
+        "name": "pdf-documents",
+        "plugin": null,
+        "description": {
+          "chars": 216,
+          "bytes": 216
+        },
+        "body": {
+          "bytes": 2584,
+          "chars": 2584,
+          "lines": 42
+        },
+        "references": [
+          {
+            "path": "references/operations.md",
+            "chars": 1322,
+            "bytes": 1322,
+            "lines": 25
+          },
+          {
+            "path": "references/forms.md",
+            "chars": 951,
+            "bytes": 951,
+            "lines": 10
+          }
+        ],
+        "reference_chars_total": 2273,
+        "cost_body_only": 2800,
+        "cost_with_all_references": 5073,
+        "round_trips": {
+          "procedure_steps": 0,
+          "commands_named": 9,
+          "references_opened": 2,
+          "total": 11,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "codex",
+          "skill_md_chars": 3403,
+          "frontmatter_chars": 813,
+          "body_chars": 2590,
+          "permissions_md_chars": 863,
+          "sidecar_chars": 1693
+        }
+      },
+      {
+        "name": "skill-authoring",
+        "plugin": null,
+        "description": {
+          "chars": 256,
+          "bytes": 256
+        },
+        "body": {
+          "bytes": 4003,
+          "chars": 4003,
+          "lines": 69
+        },
+        "references": [
+          {
+            "path": "references/budgets.md",
+            "chars": 2012,
+            "bytes": 2012,
+            "lines": 22
+          },
+          {
+            "path": "references/field-matrix.md",
+            "chars": 1744,
+            "bytes": 1744,
+            "lines": 29
+          }
+        ],
+        "reference_chars_total": 3756,
+        "cost_body_only": 4259,
+        "cost_with_all_references": 8015,
+        "round_trips": {
+          "procedure_steps": 9,
+          "commands_named": 0,
+          "references_opened": 2,
+          "total": 11,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "codex",
+          "skill_md_chars": 4754,
+          "frontmatter_chars": 745,
+          "body_chars": 4009,
+          "permissions_md_chars": 641,
+          "sidecar_chars": 1406
+        }
+      },
+      {
+        "name": "threat-model",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 200,
+          "bytes": 200
+        },
+        "body": {
+          "bytes": 4039,
+          "chars": 4023,
+          "lines": 41
+        },
+        "references": [
+          {
+            "path": "references/stride-questions.md",
+            "chars": 3186,
+            "bytes": 3194,
+            "lines": 49
+          }
+        ],
+        "reference_chars_total": 3186,
+        "cost_body_only": 4223,
+        "cost_with_all_references": 7409,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 1,
+          "references_opened": 1,
+          "total": 10,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "codex",
+          "skill_md_chars": 4812,
+          "frontmatter_chars": 783,
+          "body_chars": 4029,
+          "permissions_md_chars": 760,
+          "sidecar_chars": 1405
+        }
+      },
+      {
+        "name": "secure-code-review",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 181,
+          "bytes": 181
+        },
+        "body": {
+          "bytes": 4348,
+          "chars": 4336,
+          "lines": 39
+        },
+        "references": [
+          {
+            "path": "references/cwe-hotspots.md",
+            "chars": 3879,
+            "bytes": 3879,
+            "lines": 54
+          }
+        ],
+        "reference_chars_total": 3879,
+        "cost_body_only": 4517,
+        "cost_with_all_references": 8396,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "codex",
+          "skill_md_chars": 5112,
+          "frontmatter_chars": 770,
+          "body_chars": 4342,
+          "permissions_md_chars": 759,
+          "sidecar_chars": 1367
+        }
+      },
+      {
+        "name": "appsec-verify",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 206,
+          "bytes": 206
+        },
+        "body": {
+          "bytes": 3793,
+          "chars": 3783,
+          "lines": 39
+        },
+        "references": [
+          {
+            "path": "references/asvs-worksheet.md",
+            "chars": 3165,
+            "bytes": 3165,
+            "lines": 51
+          }
+        ],
+        "reference_chars_total": 3165,
+        "cost_body_only": 3989,
+        "cost_with_all_references": 7154,
+        "round_trips": {
+          "procedure_steps": 7,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "codex",
+          "skill_md_chars": 4580,
+          "frontmatter_chars": 791,
+          "body_chars": 3789,
+          "permissions_md_chars": 771,
+          "sidecar_chars": 1401
+        }
+      },
+      {
+        "name": "web-pentest",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 185,
+          "bytes": 185
+        },
+        "body": {
+          "bytes": 4079,
+          "chars": 4069,
+          "lines": 42
+        },
+        "references": [
+          {
+            "path": "references/wstg-test-plan.md",
+            "chars": 2738,
+            "bytes": 2738,
+            "lines": 50
+          }
+        ],
+        "reference_chars_total": 2738,
+        "cost_body_only": 4254,
+        "cost_with_all_references": 6992,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "codex",
+          "skill_md_chars": 4841,
+          "frontmatter_chars": 766,
+          "body_chars": 4075,
+          "permissions_md_chars": 922,
+          "sidecar_chars": 1527
+        }
+      },
+      {
+        "name": "api-security",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 191,
+          "bytes": 191
+        },
+        "body": {
+          "bytes": 3968,
+          "chars": 3958,
+          "lines": 40
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4149,
+        "cost_with_all_references": 4149,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 0,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "codex",
+          "skill_md_chars": 4738,
+          "frontmatter_chars": 774,
+          "body_chars": 3964,
+          "permissions_md_chars": 890,
+          "sidecar_chars": 1460
+        }
+      },
+      {
+        "name": "supply-chain",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 204,
+          "bytes": 204
+        },
+        "body": {
+          "bytes": 4360,
+          "chars": 4342,
+          "lines": 45
+        },
+        "references": [
+          {
+            "path": "references/ssdf-checks.md",
+            "chars": 2363,
+            "bytes": 2363,
+            "lines": 31
+          }
+        ],
+        "reference_chars_total": 2363,
+        "cost_body_only": 4546,
+        "cost_with_all_references": 6909,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 1,
+          "references_opened": 1,
+          "total": 10,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "codex",
+          "skill_md_chars": 5135,
+          "frontmatter_chars": 787,
+          "body_chars": 4348,
+          "permissions_md_chars": 936,
+          "sidecar_chars": 1578
+        }
+      },
+      {
+        "name": "cloud-iac",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 210,
+          "bytes": 210
+        },
+        "body": {
+          "bytes": 4335,
+          "chars": 4323,
+          "lines": 40
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4533,
+        "cost_with_all_references": 4533,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 0,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "codex",
+          "skill_md_chars": 5116,
+          "frontmatter_chars": 787,
+          "body_chars": 4329,
+          "permissions_md_chars": 775,
+          "sidecar_chars": 1363
+        }
+      },
+      {
+        "name": "detection-logging",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 179,
+          "bytes": 179
+        },
+        "body": {
+          "bytes": 3887,
+          "chars": 3875,
+          "lines": 39
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4054,
+        "cost_with_all_references": 4054,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 0,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "codex",
+          "skill_md_chars": 4655,
+          "frontmatter_chars": 774,
+          "body_chars": 3881,
+          "permissions_md_chars": 823,
+          "sidecar_chars": 1390
+        }
+      },
+      {
+        "name": "incident-response",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 183,
+          "bytes": 183
+        },
+        "body": {
+          "bytes": 4099,
+          "chars": 4089,
+          "lines": 44
+        },
+        "references": [
+          {
+            "path": "references/severity-and-evidence.md",
+            "chars": 2962,
+            "bytes": 2962,
+            "lines": 44
+          }
+        ],
+        "reference_chars_total": 2962,
+        "cost_body_only": 4272,
+        "cost_with_all_references": 7234,
+        "round_trips": {
+          "procedure_steps": 7,
+          "commands_named": 1,
+          "references_opened": 1,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "codex",
+          "skill_md_chars": 4871,
+          "frontmatter_chars": 776,
+          "body_chars": 4095,
+          "permissions_md_chars": 971,
+          "sidecar_chars": 1607
+        }
+      },
+      {
+        "name": "vuln-triage",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 196,
+          "bytes": 196
+        },
+        "body": {
+          "bytes": 4114,
+          "chars": 4096,
+          "lines": 43
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4292,
+        "cost_with_all_references": 4292,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 1,
+          "references_opened": 0,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "codex",
+          "skill_md_chars": 4879,
+          "frontmatter_chars": 777,
+          "body_chars": 4102,
+          "permissions_md_chars": 910,
+          "sidecar_chars": 1504
+        }
+      },
+      {
+        "name": "ai-agent-security",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 217,
+          "bytes": 217
+        },
+        "body": {
+          "bytes": 4734,
+          "chars": 4714,
+          "lines": 42
+        },
+        "references": [
+          {
+            "path": "references/llm-and-agentic-map.md",
+            "chars": 3444,
+            "bytes": 3444,
+            "lines": 39
+          }
+        ],
+        "reference_chars_total": 3444,
+        "cost_body_only": 4931,
+        "cost_with_all_references": 8375,
+        "round_trips": {
+          "procedure_steps": 9,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 10,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "codex",
+          "skill_md_chars": 5530,
+          "frontmatter_chars": 810,
+          "body_chars": 4720,
+          "permissions_md_chars": 777,
+          "sidecar_chars": 1427
+        }
+      },
+      {
+        "name": "secure-sdlc",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 291,
+          "bytes": 291
+        },
+        "body": {
+          "bytes": 3825,
+          "chars": 3813,
+          "lines": 41
+        },
+        "references": [
+          {
+            "path": "references/gates.md",
+            "chars": 2226,
+            "bytes": 2226,
+            "lines": 31
+          }
+        ],
+        "reference_chars_total": 2226,
+        "cost_body_only": 4104,
+        "cost_with_all_references": 6330,
+        "round_trips": {
+          "procedure_steps": 7,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "codex",
+          "skill_md_chars": 4623,
+          "frontmatter_chars": 804,
+          "body_chars": 3819,
+          "permissions_md_chars": 771,
+          "sidecar_chars": 1475
+        }
+      }
+    ],
+    "antigravity": [
+      {
+        "name": "pdf-documents",
+        "plugin": null,
+        "description": {
+          "chars": 216,
+          "bytes": 216
+        },
+        "body": {
+          "bytes": 2584,
+          "chars": 2584,
+          "lines": 42
+        },
+        "references": [
+          {
+            "path": "references/operations.md",
+            "chars": 1322,
+            "bytes": 1322,
+            "lines": 25
+          },
+          {
+            "path": "references/forms.md",
+            "chars": 951,
+            "bytes": 951,
+            "lines": 10
+          }
+        ],
+        "reference_chars_total": 2273,
+        "cost_body_only": 2800,
+        "cost_with_all_references": 5073,
+        "round_trips": {
+          "procedure_steps": 0,
+          "commands_named": 9,
+          "references_opened": 2,
+          "total": 11,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "antigravity",
+          "skill_md_chars": 3409,
+          "frontmatter_chars": 819,
+          "body_chars": 2590,
+          "permissions_md_chars": 863,
+          "sidecar_chars": 1699
+        }
+      },
+      {
+        "name": "skill-authoring",
+        "plugin": null,
+        "description": {
+          "chars": 256,
+          "bytes": 256
+        },
+        "body": {
+          "bytes": 4003,
+          "chars": 4003,
+          "lines": 69
+        },
+        "references": [
+          {
+            "path": "references/budgets.md",
+            "chars": 2012,
+            "bytes": 2012,
+            "lines": 22
+          },
+          {
+            "path": "references/field-matrix.md",
+            "chars": 1744,
+            "bytes": 1744,
+            "lines": 29
+          }
+        ],
+        "reference_chars_total": 3756,
+        "cost_body_only": 4259,
+        "cost_with_all_references": 8015,
+        "round_trips": {
+          "procedure_steps": 9,
+          "commands_named": 0,
+          "references_opened": 2,
+          "total": 11,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "antigravity",
+          "skill_md_chars": 4760,
+          "frontmatter_chars": 751,
+          "body_chars": 4009,
+          "permissions_md_chars": 641,
+          "sidecar_chars": 1412
+        }
+      },
+      {
+        "name": "threat-model",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 200,
+          "bytes": 200
+        },
+        "body": {
+          "bytes": 4039,
+          "chars": 4023,
+          "lines": 41
+        },
+        "references": [
+          {
+            "path": "references/stride-questions.md",
+            "chars": 3186,
+            "bytes": 3194,
+            "lines": 49
+          }
+        ],
+        "reference_chars_total": 3186,
+        "cost_body_only": 4223,
+        "cost_with_all_references": 7409,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 1,
+          "references_opened": 1,
+          "total": 10,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "antigravity",
+          "skill_md_chars": 4818,
+          "frontmatter_chars": 789,
+          "body_chars": 4029,
+          "permissions_md_chars": 760,
+          "sidecar_chars": 1411
+        }
+      },
+      {
+        "name": "secure-code-review",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 181,
+          "bytes": 181
+        },
+        "body": {
+          "bytes": 4348,
+          "chars": 4336,
+          "lines": 39
+        },
+        "references": [
+          {
+            "path": "references/cwe-hotspots.md",
+            "chars": 3879,
+            "bytes": 3879,
+            "lines": 54
+          }
+        ],
+        "reference_chars_total": 3879,
+        "cost_body_only": 4517,
+        "cost_with_all_references": 8396,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "antigravity",
+          "skill_md_chars": 5118,
+          "frontmatter_chars": 776,
+          "body_chars": 4342,
+          "permissions_md_chars": 759,
+          "sidecar_chars": 1373
+        }
+      },
+      {
+        "name": "appsec-verify",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 206,
+          "bytes": 206
+        },
+        "body": {
+          "bytes": 3793,
+          "chars": 3783,
+          "lines": 39
+        },
+        "references": [
+          {
+            "path": "references/asvs-worksheet.md",
+            "chars": 3165,
+            "bytes": 3165,
+            "lines": 51
+          }
+        ],
+        "reference_chars_total": 3165,
+        "cost_body_only": 3989,
+        "cost_with_all_references": 7154,
+        "round_trips": {
+          "procedure_steps": 7,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "antigravity",
+          "skill_md_chars": 4586,
+          "frontmatter_chars": 797,
+          "body_chars": 3789,
+          "permissions_md_chars": 771,
+          "sidecar_chars": 1407
+        }
+      },
+      {
+        "name": "web-pentest",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 185,
+          "bytes": 185
+        },
+        "body": {
+          "bytes": 4079,
+          "chars": 4069,
+          "lines": 42
+        },
+        "references": [
+          {
+            "path": "references/wstg-test-plan.md",
+            "chars": 2738,
+            "bytes": 2738,
+            "lines": 50
+          }
+        ],
+        "reference_chars_total": 2738,
+        "cost_body_only": 4254,
+        "cost_with_all_references": 6992,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "antigravity",
+          "skill_md_chars": 4847,
+          "frontmatter_chars": 772,
+          "body_chars": 4075,
+          "permissions_md_chars": 922,
+          "sidecar_chars": 1533
+        }
+      },
+      {
+        "name": "api-security",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 191,
+          "bytes": 191
+        },
+        "body": {
+          "bytes": 3968,
+          "chars": 3958,
+          "lines": 40
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4149,
+        "cost_with_all_references": 4149,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 0,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "antigravity",
+          "skill_md_chars": 4744,
+          "frontmatter_chars": 780,
+          "body_chars": 3964,
+          "permissions_md_chars": 890,
+          "sidecar_chars": 1466
+        }
+      },
+      {
+        "name": "supply-chain",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 204,
+          "bytes": 204
+        },
+        "body": {
+          "bytes": 4360,
+          "chars": 4342,
+          "lines": 45
+        },
+        "references": [
+          {
+            "path": "references/ssdf-checks.md",
+            "chars": 2363,
+            "bytes": 2363,
+            "lines": 31
+          }
+        ],
+        "reference_chars_total": 2363,
+        "cost_body_only": 4546,
+        "cost_with_all_references": 6909,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 1,
+          "references_opened": 1,
+          "total": 10,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "antigravity",
+          "skill_md_chars": 5141,
+          "frontmatter_chars": 793,
+          "body_chars": 4348,
+          "permissions_md_chars": 936,
+          "sidecar_chars": 1584
+        }
+      },
+      {
+        "name": "cloud-iac",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 210,
+          "bytes": 210
+        },
+        "body": {
+          "bytes": 4335,
+          "chars": 4323,
+          "lines": 40
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4533,
+        "cost_with_all_references": 4533,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 0,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "antigravity",
+          "skill_md_chars": 5122,
+          "frontmatter_chars": 793,
+          "body_chars": 4329,
+          "permissions_md_chars": 775,
+          "sidecar_chars": 1369
+        }
+      },
+      {
+        "name": "detection-logging",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 179,
+          "bytes": 179
+        },
+        "body": {
+          "bytes": 3887,
+          "chars": 3875,
+          "lines": 39
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4054,
+        "cost_with_all_references": 4054,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 0,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "antigravity",
+          "skill_md_chars": 4661,
+          "frontmatter_chars": 780,
+          "body_chars": 3881,
+          "permissions_md_chars": 823,
+          "sidecar_chars": 1396
+        }
+      },
+      {
+        "name": "incident-response",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 183,
+          "bytes": 183
+        },
+        "body": {
+          "bytes": 4099,
+          "chars": 4089,
+          "lines": 44
+        },
+        "references": [
+          {
+            "path": "references/severity-and-evidence.md",
+            "chars": 2962,
+            "bytes": 2962,
+            "lines": 44
+          }
+        ],
+        "reference_chars_total": 2962,
+        "cost_body_only": 4272,
+        "cost_with_all_references": 7234,
+        "round_trips": {
+          "procedure_steps": 7,
+          "commands_named": 1,
+          "references_opened": 1,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "antigravity",
+          "skill_md_chars": 4877,
+          "frontmatter_chars": 782,
+          "body_chars": 4095,
+          "permissions_md_chars": 971,
+          "sidecar_chars": 1613
+        }
+      },
+      {
+        "name": "vuln-triage",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 196,
+          "bytes": 196
+        },
+        "body": {
+          "bytes": 4114,
+          "chars": 4096,
+          "lines": 43
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4292,
+        "cost_with_all_references": 4292,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 1,
+          "references_opened": 0,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "antigravity",
+          "skill_md_chars": 4885,
+          "frontmatter_chars": 783,
+          "body_chars": 4102,
+          "permissions_md_chars": 910,
+          "sidecar_chars": 1510
+        }
+      },
+      {
+        "name": "ai-agent-security",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 217,
+          "bytes": 217
+        },
+        "body": {
+          "bytes": 4734,
+          "chars": 4714,
+          "lines": 42
+        },
+        "references": [
+          {
+            "path": "references/llm-and-agentic-map.md",
+            "chars": 3444,
+            "bytes": 3444,
+            "lines": 39
+          }
+        ],
+        "reference_chars_total": 3444,
+        "cost_body_only": 4931,
+        "cost_with_all_references": 8375,
+        "round_trips": {
+          "procedure_steps": 9,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 10,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "antigravity",
+          "skill_md_chars": 5536,
+          "frontmatter_chars": 816,
+          "body_chars": 4720,
+          "permissions_md_chars": 777,
+          "sidecar_chars": 1433
+        }
+      },
+      {
+        "name": "secure-sdlc",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 291,
+          "bytes": 291
+        },
+        "body": {
+          "bytes": 3825,
+          "chars": 3813,
+          "lines": 41
+        },
+        "references": [
+          {
+            "path": "references/gates.md",
+            "chars": 2226,
+            "bytes": 2226,
+            "lines": 31
+          }
+        ],
+        "reference_chars_total": 2226,
+        "cost_body_only": 4104,
+        "cost_with_all_references": 6330,
+        "round_trips": {
+          "procedure_steps": 7,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "antigravity",
+          "skill_md_chars": 4629,
+          "frontmatter_chars": 810,
+          "body_chars": 3819,
+          "permissions_md_chars": 771,
+          "sidecar_chars": 1481
+        }
+      }
+    ],
+    "gemini-cli": [
+      {
+        "name": "pdf-documents",
+        "plugin": null,
+        "description": {
+          "chars": 216,
+          "bytes": 216
+        },
+        "body": {
+          "bytes": 2584,
+          "chars": 2584,
+          "lines": 42
+        },
+        "references": [
+          {
+            "path": "references/operations.md",
+            "chars": 1322,
+            "bytes": 1322,
+            "lines": 25
+          },
+          {
+            "path": "references/forms.md",
+            "chars": 951,
+            "bytes": 951,
+            "lines": 10
+          }
+        ],
+        "reference_chars_total": 2273,
+        "cost_body_only": 2800,
+        "cost_with_all_references": 5073,
+        "round_trips": {
+          "procedure_steps": 0,
+          "commands_named": 9,
+          "references_opened": 2,
+          "total": 11,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "gemini-cli",
+          "skill_md_chars": 3408,
+          "frontmatter_chars": 818,
+          "body_chars": 2590,
+          "permissions_md_chars": 863,
+          "sidecar_chars": 1698
+        }
+      },
+      {
+        "name": "skill-authoring",
+        "plugin": null,
+        "description": {
+          "chars": 256,
+          "bytes": 256
+        },
+        "body": {
+          "bytes": 4003,
+          "chars": 4003,
+          "lines": 69
+        },
+        "references": [
+          {
+            "path": "references/budgets.md",
+            "chars": 2012,
+            "bytes": 2012,
+            "lines": 22
+          },
+          {
+            "path": "references/field-matrix.md",
+            "chars": 1744,
+            "bytes": 1744,
+            "lines": 29
+          }
+        ],
+        "reference_chars_total": 3756,
+        "cost_body_only": 4259,
+        "cost_with_all_references": 8015,
+        "round_trips": {
+          "procedure_steps": 9,
+          "commands_named": 0,
+          "references_opened": 2,
+          "total": 11,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "gemini-cli",
+          "skill_md_chars": 4759,
+          "frontmatter_chars": 750,
+          "body_chars": 4009,
+          "permissions_md_chars": 641,
+          "sidecar_chars": 1411
+        }
+      },
+      {
+        "name": "threat-model",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 200,
+          "bytes": 200
+        },
+        "body": {
+          "bytes": 4039,
+          "chars": 4023,
+          "lines": 41
+        },
+        "references": [
+          {
+            "path": "references/stride-questions.md",
+            "chars": 3186,
+            "bytes": 3194,
+            "lines": 49
+          }
+        ],
+        "reference_chars_total": 3186,
+        "cost_body_only": 4223,
+        "cost_with_all_references": 7409,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 1,
+          "references_opened": 1,
+          "total": 10,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "gemini-cli",
+          "skill_md_chars": 4817,
+          "frontmatter_chars": 788,
+          "body_chars": 4029,
+          "permissions_md_chars": 760,
+          "sidecar_chars": 1410
+        }
+      },
+      {
+        "name": "secure-code-review",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 181,
+          "bytes": 181
+        },
+        "body": {
+          "bytes": 4348,
+          "chars": 4336,
+          "lines": 39
+        },
+        "references": [
+          {
+            "path": "references/cwe-hotspots.md",
+            "chars": 3879,
+            "bytes": 3879,
+            "lines": 54
+          }
+        ],
+        "reference_chars_total": 3879,
+        "cost_body_only": 4517,
+        "cost_with_all_references": 8396,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "gemini-cli",
+          "skill_md_chars": 5117,
+          "frontmatter_chars": 775,
+          "body_chars": 4342,
+          "permissions_md_chars": 759,
+          "sidecar_chars": 1372
+        }
+      },
+      {
+        "name": "appsec-verify",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 206,
+          "bytes": 206
+        },
+        "body": {
+          "bytes": 3793,
+          "chars": 3783,
+          "lines": 39
+        },
+        "references": [
+          {
+            "path": "references/asvs-worksheet.md",
+            "chars": 3165,
+            "bytes": 3165,
+            "lines": 51
+          }
+        ],
+        "reference_chars_total": 3165,
+        "cost_body_only": 3989,
+        "cost_with_all_references": 7154,
+        "round_trips": {
+          "procedure_steps": 7,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "gemini-cli",
+          "skill_md_chars": 4585,
+          "frontmatter_chars": 796,
+          "body_chars": 3789,
+          "permissions_md_chars": 771,
+          "sidecar_chars": 1406
+        }
+      },
+      {
+        "name": "web-pentest",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 185,
+          "bytes": 185
+        },
+        "body": {
+          "bytes": 4079,
+          "chars": 4069,
+          "lines": 42
+        },
+        "references": [
+          {
+            "path": "references/wstg-test-plan.md",
+            "chars": 2738,
+            "bytes": 2738,
+            "lines": 50
+          }
+        ],
+        "reference_chars_total": 2738,
+        "cost_body_only": 4254,
+        "cost_with_all_references": 6992,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "gemini-cli",
+          "skill_md_chars": 4846,
+          "frontmatter_chars": 771,
+          "body_chars": 4075,
+          "permissions_md_chars": 922,
+          "sidecar_chars": 1532
+        }
+      },
+      {
+        "name": "api-security",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 191,
+          "bytes": 191
+        },
+        "body": {
+          "bytes": 3968,
+          "chars": 3958,
+          "lines": 40
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4149,
+        "cost_with_all_references": 4149,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 0,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "gemini-cli",
+          "skill_md_chars": 4743,
+          "frontmatter_chars": 779,
+          "body_chars": 3964,
+          "permissions_md_chars": 890,
+          "sidecar_chars": 1465
+        }
+      },
+      {
+        "name": "supply-chain",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 204,
+          "bytes": 204
+        },
+        "body": {
+          "bytes": 4360,
+          "chars": 4342,
+          "lines": 45
+        },
+        "references": [
+          {
+            "path": "references/ssdf-checks.md",
+            "chars": 2363,
+            "bytes": 2363,
+            "lines": 31
+          }
+        ],
+        "reference_chars_total": 2363,
+        "cost_body_only": 4546,
+        "cost_with_all_references": 6909,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 1,
+          "references_opened": 1,
+          "total": 10,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "gemini-cli",
+          "skill_md_chars": 5140,
+          "frontmatter_chars": 792,
+          "body_chars": 4348,
+          "permissions_md_chars": 936,
+          "sidecar_chars": 1583
+        }
+      },
+      {
+        "name": "cloud-iac",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 210,
+          "bytes": 210
+        },
+        "body": {
+          "bytes": 4335,
+          "chars": 4323,
+          "lines": 40
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4533,
+        "cost_with_all_references": 4533,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 0,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "gemini-cli",
+          "skill_md_chars": 5121,
+          "frontmatter_chars": 792,
+          "body_chars": 4329,
+          "permissions_md_chars": 775,
+          "sidecar_chars": 1368
+        }
+      },
+      {
+        "name": "detection-logging",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 179,
+          "bytes": 179
+        },
+        "body": {
+          "bytes": 3887,
+          "chars": 3875,
+          "lines": 39
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4054,
+        "cost_with_all_references": 4054,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 0,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "gemini-cli",
+          "skill_md_chars": 4660,
+          "frontmatter_chars": 779,
+          "body_chars": 3881,
+          "permissions_md_chars": 823,
+          "sidecar_chars": 1395
+        }
+      },
+      {
+        "name": "incident-response",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 183,
+          "bytes": 183
+        },
+        "body": {
+          "bytes": 4099,
+          "chars": 4089,
+          "lines": 44
+        },
+        "references": [
+          {
+            "path": "references/severity-and-evidence.md",
+            "chars": 2962,
+            "bytes": 2962,
+            "lines": 44
+          }
+        ],
+        "reference_chars_total": 2962,
+        "cost_body_only": 4272,
+        "cost_with_all_references": 7234,
+        "round_trips": {
+          "procedure_steps": 7,
+          "commands_named": 1,
+          "references_opened": 1,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "gemini-cli",
+          "skill_md_chars": 4876,
+          "frontmatter_chars": 781,
+          "body_chars": 4095,
+          "permissions_md_chars": 971,
+          "sidecar_chars": 1612
+        }
+      },
+      {
+        "name": "vuln-triage",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 196,
+          "bytes": 196
+        },
+        "body": {
+          "bytes": 4114,
+          "chars": 4096,
+          "lines": 43
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4292,
+        "cost_with_all_references": 4292,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 1,
+          "references_opened": 0,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "gemini-cli",
+          "skill_md_chars": 4884,
+          "frontmatter_chars": 782,
+          "body_chars": 4102,
+          "permissions_md_chars": 910,
+          "sidecar_chars": 1509
+        }
+      },
+      {
+        "name": "ai-agent-security",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 217,
+          "bytes": 217
+        },
+        "body": {
+          "bytes": 4734,
+          "chars": 4714,
+          "lines": 42
+        },
+        "references": [
+          {
+            "path": "references/llm-and-agentic-map.md",
+            "chars": 3444,
+            "bytes": 3444,
+            "lines": 39
+          }
+        ],
+        "reference_chars_total": 3444,
+        "cost_body_only": 4931,
+        "cost_with_all_references": 8375,
+        "round_trips": {
+          "procedure_steps": 9,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 10,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "gemini-cli",
+          "skill_md_chars": 5535,
+          "frontmatter_chars": 815,
+          "body_chars": 4720,
+          "permissions_md_chars": 777,
+          "sidecar_chars": 1432
+        }
+      },
+      {
+        "name": "secure-sdlc",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 291,
+          "bytes": 291
+        },
+        "body": {
+          "bytes": 3825,
+          "chars": 3813,
+          "lines": 41
+        },
+        "references": [
+          {
+            "path": "references/gates.md",
+            "chars": 2226,
+            "bytes": 2226,
+            "lines": 31
+          }
+        ],
+        "reference_chars_total": 2226,
+        "cost_body_only": 4104,
+        "cost_with_all_references": 6330,
+        "round_trips": {
+          "procedure_steps": 7,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "gemini-cli",
+          "skill_md_chars": 4628,
+          "frontmatter_chars": 809,
+          "body_chars": 3819,
+          "permissions_md_chars": 771,
+          "sidecar_chars": 1480
+        }
+      }
+    ],
+    "agents": [
+      {
+        "name": "pdf-documents",
+        "plugin": null,
+        "description": {
+          "chars": 216,
+          "bytes": 216
+        },
+        "body": {
+          "bytes": 2584,
+          "chars": 2584,
+          "lines": 42
+        },
+        "references": [
+          {
+            "path": "references/operations.md",
+            "chars": 1322,
+            "bytes": 1322,
+            "lines": 25
+          },
+          {
+            "path": "references/forms.md",
+            "chars": 951,
+            "bytes": 951,
+            "lines": 10
+          }
+        ],
+        "reference_chars_total": 2273,
+        "cost_body_only": 2800,
+        "cost_with_all_references": 5073,
+        "round_trips": {
+          "procedure_steps": 0,
+          "commands_named": 9,
+          "references_opened": 2,
+          "total": 11,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "agents",
+          "skill_md_chars": 3404,
+          "frontmatter_chars": 814,
+          "body_chars": 2590,
+          "permissions_md_chars": 863,
+          "sidecar_chars": 1694
+        }
+      },
+      {
+        "name": "skill-authoring",
+        "plugin": null,
+        "description": {
+          "chars": 256,
+          "bytes": 256
+        },
+        "body": {
+          "bytes": 4003,
+          "chars": 4003,
+          "lines": 69
+        },
+        "references": [
+          {
+            "path": "references/budgets.md",
+            "chars": 2012,
+            "bytes": 2012,
+            "lines": 22
+          },
+          {
+            "path": "references/field-matrix.md",
+            "chars": 1744,
+            "bytes": 1744,
+            "lines": 29
+          }
+        ],
+        "reference_chars_total": 3756,
+        "cost_body_only": 4259,
+        "cost_with_all_references": 8015,
+        "round_trips": {
+          "procedure_steps": 9,
+          "commands_named": 0,
+          "references_opened": 2,
+          "total": 11,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "agents",
+          "skill_md_chars": 4755,
+          "frontmatter_chars": 746,
+          "body_chars": 4009,
+          "permissions_md_chars": 641,
+          "sidecar_chars": 1407
+        }
+      },
+      {
+        "name": "threat-model",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 200,
+          "bytes": 200
+        },
+        "body": {
+          "bytes": 4039,
+          "chars": 4023,
+          "lines": 41
+        },
+        "references": [
+          {
+            "path": "references/stride-questions.md",
+            "chars": 3186,
+            "bytes": 3194,
+            "lines": 49
+          }
+        ],
+        "reference_chars_total": 3186,
+        "cost_body_only": 4223,
+        "cost_with_all_references": 7409,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 1,
+          "references_opened": 1,
+          "total": 10,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "agents",
+          "skill_md_chars": 4813,
+          "frontmatter_chars": 784,
+          "body_chars": 4029,
+          "permissions_md_chars": 760,
+          "sidecar_chars": 1406
+        }
+      },
+      {
+        "name": "secure-code-review",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 181,
+          "bytes": 181
+        },
+        "body": {
+          "bytes": 4348,
+          "chars": 4336,
+          "lines": 39
+        },
+        "references": [
+          {
+            "path": "references/cwe-hotspots.md",
+            "chars": 3879,
+            "bytes": 3879,
+            "lines": 54
+          }
+        ],
+        "reference_chars_total": 3879,
+        "cost_body_only": 4517,
+        "cost_with_all_references": 8396,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "agents",
+          "skill_md_chars": 5113,
+          "frontmatter_chars": 771,
+          "body_chars": 4342,
+          "permissions_md_chars": 759,
+          "sidecar_chars": 1368
+        }
+      },
+      {
+        "name": "appsec-verify",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 206,
+          "bytes": 206
+        },
+        "body": {
+          "bytes": 3793,
+          "chars": 3783,
+          "lines": 39
+        },
+        "references": [
+          {
+            "path": "references/asvs-worksheet.md",
+            "chars": 3165,
+            "bytes": 3165,
+            "lines": 51
+          }
+        ],
+        "reference_chars_total": 3165,
+        "cost_body_only": 3989,
+        "cost_with_all_references": 7154,
+        "round_trips": {
+          "procedure_steps": 7,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "agents",
+          "skill_md_chars": 4581,
+          "frontmatter_chars": 792,
+          "body_chars": 3789,
+          "permissions_md_chars": 771,
+          "sidecar_chars": 1402
+        }
+      },
+      {
+        "name": "web-pentest",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 185,
+          "bytes": 185
+        },
+        "body": {
+          "bytes": 4079,
+          "chars": 4069,
+          "lines": 42
+        },
+        "references": [
+          {
+            "path": "references/wstg-test-plan.md",
+            "chars": 2738,
+            "bytes": 2738,
+            "lines": 50
+          }
+        ],
+        "reference_chars_total": 2738,
+        "cost_body_only": 4254,
+        "cost_with_all_references": 6992,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "agents",
+          "skill_md_chars": 4842,
+          "frontmatter_chars": 767,
+          "body_chars": 4075,
+          "permissions_md_chars": 922,
+          "sidecar_chars": 1528
+        }
+      },
+      {
+        "name": "api-security",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 191,
+          "bytes": 191
+        },
+        "body": {
+          "bytes": 3968,
+          "chars": 3958,
+          "lines": 40
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4149,
+        "cost_with_all_references": 4149,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 0,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "agents",
+          "skill_md_chars": 4739,
+          "frontmatter_chars": 775,
+          "body_chars": 3964,
+          "permissions_md_chars": 890,
+          "sidecar_chars": 1461
+        }
+      },
+      {
+        "name": "supply-chain",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 204,
+          "bytes": 204
+        },
+        "body": {
+          "bytes": 4360,
+          "chars": 4342,
+          "lines": 45
+        },
+        "references": [
+          {
+            "path": "references/ssdf-checks.md",
+            "chars": 2363,
+            "bytes": 2363,
+            "lines": 31
+          }
+        ],
+        "reference_chars_total": 2363,
+        "cost_body_only": 4546,
+        "cost_with_all_references": 6909,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 1,
+          "references_opened": 1,
+          "total": 10,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "agents",
+          "skill_md_chars": 5136,
+          "frontmatter_chars": 788,
+          "body_chars": 4348,
+          "permissions_md_chars": 936,
+          "sidecar_chars": 1579
+        }
+      },
+      {
+        "name": "cloud-iac",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 210,
+          "bytes": 210
+        },
+        "body": {
+          "bytes": 4335,
+          "chars": 4323,
+          "lines": 40
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4533,
+        "cost_with_all_references": 4533,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 0,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "agents",
+          "skill_md_chars": 5117,
+          "frontmatter_chars": 788,
+          "body_chars": 4329,
+          "permissions_md_chars": 775,
+          "sidecar_chars": 1364
+        }
+      },
+      {
+        "name": "detection-logging",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 179,
+          "bytes": 179
+        },
+        "body": {
+          "bytes": 3887,
+          "chars": 3875,
+          "lines": 39
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4054,
+        "cost_with_all_references": 4054,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 0,
+          "references_opened": 0,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "agents",
+          "skill_md_chars": 4656,
+          "frontmatter_chars": 775,
+          "body_chars": 3881,
+          "permissions_md_chars": 823,
+          "sidecar_chars": 1391
+        }
+      },
+      {
+        "name": "incident-response",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 183,
+          "bytes": 183
+        },
+        "body": {
+          "bytes": 4099,
+          "chars": 4089,
+          "lines": 44
+        },
+        "references": [
+          {
+            "path": "references/severity-and-evidence.md",
+            "chars": 2962,
+            "bytes": 2962,
+            "lines": 44
+          }
+        ],
+        "reference_chars_total": 2962,
+        "cost_body_only": 4272,
+        "cost_with_all_references": 7234,
+        "round_trips": {
+          "procedure_steps": 7,
+          "commands_named": 1,
+          "references_opened": 1,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "agents",
+          "skill_md_chars": 4872,
+          "frontmatter_chars": 777,
+          "body_chars": 4095,
+          "permissions_md_chars": 971,
+          "sidecar_chars": 1608
+        }
+      },
+      {
+        "name": "vuln-triage",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 196,
+          "bytes": 196
+        },
+        "body": {
+          "bytes": 4114,
+          "chars": 4096,
+          "lines": 43
+        },
+        "references": [],
+        "reference_chars_total": 0,
+        "cost_body_only": 4292,
+        "cost_with_all_references": 4292,
+        "round_trips": {
+          "procedure_steps": 8,
+          "commands_named": 1,
+          "references_opened": 0,
+          "total": 9,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "agents",
+          "skill_md_chars": 4880,
+          "frontmatter_chars": 778,
+          "body_chars": 4102,
+          "permissions_md_chars": 910,
+          "sidecar_chars": 1505
+        }
+      },
+      {
+        "name": "ai-agent-security",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 217,
+          "bytes": 217
+        },
+        "body": {
+          "bytes": 4734,
+          "chars": 4714,
+          "lines": 42
+        },
+        "references": [
+          {
+            "path": "references/llm-and-agentic-map.md",
+            "chars": 3444,
+            "bytes": 3444,
+            "lines": 39
+          }
+        ],
+        "reference_chars_total": 3444,
+        "cost_body_only": 4931,
+        "cost_with_all_references": 8375,
+        "round_trips": {
+          "procedure_steps": 9,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 10,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "agents",
+          "skill_md_chars": 5531,
+          "frontmatter_chars": 811,
+          "body_chars": 4720,
+          "permissions_md_chars": 777,
+          "sidecar_chars": 1428
+        }
+      },
+      {
+        "name": "secure-sdlc",
+        "plugin": "rumuze-sec-team",
+        "description": {
+          "chars": 291,
+          "bytes": 291
+        },
+        "body": {
+          "bytes": 3825,
+          "chars": 3813,
+          "lines": 41
+        },
+        "references": [
+          {
+            "path": "references/gates.md",
+            "chars": 2226,
+            "bytes": 2226,
+            "lines": 31
+          }
+        ],
+        "reference_chars_total": 2226,
+        "cost_body_only": 4104,
+        "cost_with_all_references": 6330,
+        "round_trips": {
+          "procedure_steps": 7,
+          "commands_named": 0,
+          "references_opened": 1,
+          "total": 8,
+          "rule": "one turn per numbered procedure step, per command the body names, and per reference it opens"
+        },
+        "measurement_status": "unmeasured",
+        "emitted": {
+          "target": "agents",
+          "skill_md_chars": 4624,
+          "frontmatter_chars": 805,
+          "body_chars": 3819,
+          "permissions_md_chars": 771,
+          "sidecar_chars": 1476
+        }
+      }
+    ]
+  },
+  "catalogs": {
+    "claude-code": {
+      "target": "claude-code",
+      "entries": [
+        {
+          "name": "ai-agent-security",
+          "chars": 298,
+          "cumulative_chars": 298,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "api-security",
+          "chars": 262,
+          "cumulative_chars": 560,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "appsec-verify",
+          "chars": 279,
+          "cumulative_chars": 839,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "cloud-iac",
+          "chars": 275,
+          "cumulative_chars": 1114,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "detection-logging",
+          "chars": 260,
+          "cumulative_chars": 1374,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "incident-response",
+          "chars": 264,
+          "cumulative_chars": 1638,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "pdf-documents",
+          "chars": 265,
+          "cumulative_chars": 1903,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "secure-code-review",
+          "chars": 264,
+          "cumulative_chars": 2167,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "secure-sdlc",
+          "chars": 360,
+          "cumulative_chars": 2527,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "skill-authoring",
+          "chars": 309,
+          "cumulative_chars": 2836,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "supply-chain",
+          "chars": 275,
+          "cumulative_chars": 3111,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "threat-model",
+          "chars": 271,
+          "cumulative_chars": 3382,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "vuln-triage",
+          "chars": 265,
+          "cumulative_chars": 3647,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "web-pentest",
+          "chars": 254,
+          "cumulative_chars": 3901,
+          "survives_codex_cut": true
+        }
+      ],
+      "chars": 3901,
+      "codex_cut_chars": 8000,
+      "codex_verdict": "whole catalog survives",
+      "antigravity_budget_tokens": 20000,
+      "tokens_at_divisor_4": 976,
+      "tokens_at_divisor_3": 1301,
+      "antigravity_verdict": "survives at either divisor",
+      "divisor": 4,
+      "worst_case_divisor": 3
+    },
+    "codex": {
+      "target": "codex",
+      "entries": [
+        {
+          "name": "ai-agent-security",
+          "chars": 306,
+          "cumulative_chars": 306,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "api-security",
+          "chars": 270,
+          "cumulative_chars": 576,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "appsec-verify",
+          "chars": 287,
+          "cumulative_chars": 863,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "cloud-iac",
+          "chars": 283,
+          "cumulative_chars": 1146,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "detection-logging",
+          "chars": 268,
+          "cumulative_chars": 1414,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "incident-response",
+          "chars": 272,
+          "cumulative_chars": 1686,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "pdf-documents",
+          "chars": 273,
+          "cumulative_chars": 1959,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "secure-code-review",
+          "chars": 272,
+          "cumulative_chars": 2231,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "secure-sdlc",
+          "chars": 368,
+          "cumulative_chars": 2599,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "skill-authoring",
+          "chars": 317,
+          "cumulative_chars": 2916,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "supply-chain",
+          "chars": 283,
+          "cumulative_chars": 3199,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "threat-model",
+          "chars": 279,
+          "cumulative_chars": 3478,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "vuln-triage",
+          "chars": 273,
+          "cumulative_chars": 3751,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "web-pentest",
+          "chars": 262,
+          "cumulative_chars": 4013,
+          "survives_codex_cut": true
+        }
+      ],
+      "chars": 4013,
+      "codex_cut_chars": 8000,
+      "codex_verdict": "whole catalog survives",
+      "antigravity_budget_tokens": 20000,
+      "tokens_at_divisor_4": 1004,
+      "tokens_at_divisor_3": 1338,
+      "antigravity_verdict": "survives at either divisor",
+      "divisor": 4,
+      "worst_case_divisor": 3
+    },
+    "antigravity": {
+      "target": "antigravity",
+      "entries": [
+        {
+          "name": "ai-agent-security",
+          "chars": 298,
+          "cumulative_chars": 298,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "api-security",
+          "chars": 262,
+          "cumulative_chars": 560,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "appsec-verify",
+          "chars": 279,
+          "cumulative_chars": 839,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "cloud-iac",
+          "chars": 275,
+          "cumulative_chars": 1114,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "detection-logging",
+          "chars": 260,
+          "cumulative_chars": 1374,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "incident-response",
+          "chars": 264,
+          "cumulative_chars": 1638,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "pdf-documents",
+          "chars": 265,
+          "cumulative_chars": 1903,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "secure-code-review",
+          "chars": 264,
+          "cumulative_chars": 2167,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "secure-sdlc",
+          "chars": 360,
+          "cumulative_chars": 2527,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "skill-authoring",
+          "chars": 309,
+          "cumulative_chars": 2836,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "supply-chain",
+          "chars": 275,
+          "cumulative_chars": 3111,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "threat-model",
+          "chars": 271,
+          "cumulative_chars": 3382,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "vuln-triage",
+          "chars": 265,
+          "cumulative_chars": 3647,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "web-pentest",
+          "chars": 254,
+          "cumulative_chars": 3901,
+          "survives_codex_cut": true
+        }
+      ],
+      "chars": 3901,
+      "codex_cut_chars": 8000,
+      "codex_verdict": "whole catalog survives",
+      "antigravity_budget_tokens": 20000,
+      "tokens_at_divisor_4": 976,
+      "tokens_at_divisor_3": 1301,
+      "antigravity_verdict": "survives at either divisor",
+      "divisor": 4,
+      "worst_case_divisor": 3
+    },
+    "gemini-cli": {
+      "target": "gemini-cli",
+      "entries": [
+        {
+          "name": "ai-agent-security",
+          "chars": 306,
+          "cumulative_chars": 306,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "api-security",
+          "chars": 270,
+          "cumulative_chars": 576,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "appsec-verify",
+          "chars": 287,
+          "cumulative_chars": 863,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "cloud-iac",
+          "chars": 283,
+          "cumulative_chars": 1146,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "detection-logging",
+          "chars": 268,
+          "cumulative_chars": 1414,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "incident-response",
+          "chars": 272,
+          "cumulative_chars": 1686,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "pdf-documents",
+          "chars": 273,
+          "cumulative_chars": 1959,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "secure-code-review",
+          "chars": 272,
+          "cumulative_chars": 2231,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "secure-sdlc",
+          "chars": 368,
+          "cumulative_chars": 2599,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "skill-authoring",
+          "chars": 317,
+          "cumulative_chars": 2916,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "supply-chain",
+          "chars": 283,
+          "cumulative_chars": 3199,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "threat-model",
+          "chars": 279,
+          "cumulative_chars": 3478,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "vuln-triage",
+          "chars": 273,
+          "cumulative_chars": 3751,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "web-pentest",
+          "chars": 262,
+          "cumulative_chars": 4013,
+          "survives_codex_cut": true
+        }
+      ],
+      "chars": 4013,
+      "codex_cut_chars": 8000,
+      "codex_verdict": "whole catalog survives",
+      "antigravity_budget_tokens": 20000,
+      "tokens_at_divisor_4": 1004,
+      "tokens_at_divisor_3": 1338,
+      "antigravity_verdict": "survives at either divisor",
+      "divisor": 4,
+      "worst_case_divisor": 3
+    },
+    "agents": {
+      "target": "agents",
+      "entries": [
+        {
+          "name": "ai-agent-security",
+          "chars": 306,
+          "cumulative_chars": 306,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "api-security",
+          "chars": 270,
+          "cumulative_chars": 576,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "appsec-verify",
+          "chars": 287,
+          "cumulative_chars": 863,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "cloud-iac",
+          "chars": 283,
+          "cumulative_chars": 1146,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "detection-logging",
+          "chars": 268,
+          "cumulative_chars": 1414,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "incident-response",
+          "chars": 272,
+          "cumulative_chars": 1686,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "pdf-documents",
+          "chars": 273,
+          "cumulative_chars": 1959,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "secure-code-review",
+          "chars": 272,
+          "cumulative_chars": 2231,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "secure-sdlc",
+          "chars": 368,
+          "cumulative_chars": 2599,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "skill-authoring",
+          "chars": 317,
+          "cumulative_chars": 2916,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "supply-chain",
+          "chars": 283,
+          "cumulative_chars": 3199,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "threat-model",
+          "chars": 279,
+          "cumulative_chars": 3478,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "vuln-triage",
+          "chars": 273,
+          "cumulative_chars": 3751,
+          "survives_codex_cut": true
+        },
+        {
+          "name": "web-pentest",
+          "chars": 262,
+          "cumulative_chars": 4013,
+          "survives_codex_cut": true
+        }
+      ],
+      "chars": 4013,
+      "codex_cut_chars": 8000,
+      "codex_verdict": "whole catalog survives",
+      "antigravity_budget_tokens": 20000,
+      "tokens_at_divisor_4": 1004,
+      "tokens_at_divisor_3": 1338,
+      "antigravity_verdict": "survives at either divisor",
+      "divisor": 4,
+      "worst_case_divisor": 3
+    }
+  },
+  "measured_entries": 0,
+  "entries": 14
+}
