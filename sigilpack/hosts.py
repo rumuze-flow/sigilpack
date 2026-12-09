@@ -72,7 +72,13 @@ def binary_name(entry):
 
 
 def probe_runtime(contract):
-    """What this machine is missing for this entry: (packages, binaries)."""
+    """What this machine is missing for this entry.
+
+    (packages, binaries, optional). The first two make the entry unrunnable
+    here. The third is a list of names the entry declares under
+    runtime.optional: it runs without them in a reduced form, so they never
+    stop an install and never fail doctor.
+    """
     rt = contract.get("runtime") or {}
     missing_packages = [p for p in rt.get("packages") or []
                         if importlib.util.find_spec(module_name(p)) is None]
@@ -81,7 +87,21 @@ def probe_runtime(contract):
         binary = binary_name(entry)
         if binary and shutil.which(binary) is None:
             missing_binaries.append(binary)
-    return missing_packages, missing_binaries
+    optional = rt.get("optional") or {}
+    missing_optional = []
+    for spec in optional.get("packages") or []:
+        if importlib.util.find_spec(module_name(spec)) is None:
+            missing_optional.append(module_name(spec))
+    for entry in optional.get("system") or []:
+        binary = binary_name(entry)
+        if binary and shutil.which(binary) is None:
+            missing_optional.append(binary)
+    return missing_packages, missing_binaries, missing_optional
+
+
+def reduced_note(name, missing):
+    return (f"note  {name}: installed without {', '.join(missing)}; "
+            "the entry runs in a reduced form until that is installed")
 
 
 def reason(contract, missing_packages, missing_binaries):
@@ -136,25 +156,31 @@ def select_entries(skills, names):
 
 
 def plan(skills, target, include_all=False):
-    """(install, skipped, files). files maps a path relative to the destination."""
-    install, skipped, files = [], [], {}
+    """(install, skipped, files, reduced).
+
+    files maps a path relative to the destination. reduced lists the entries
+    that install without an optional dependency they declare.
+    """
+    install, skipped, files, reduced = [], [], {}, []
     prefix = core.SKILL_DIR[target] + "/"
     for skill in skills:
         name = skill["contract"]["name"]
         if target not in (skill["contract"].get("targets") or []):
             skipped.append((name, f"not emitted for {target}"))
             continue
-        packages, binaries = probe_runtime(skill["contract"])
+        packages, binaries, optional = probe_runtime(skill["contract"])
         if (packages or binaries) and not include_all:
             hint = install_hint(packages)
             why = reason(skill["contract"], packages, binaries)
             skipped.append((name, why + (f"; {hint}" if hint else "")))
             continue
+        if optional:
+            reduced.append((name, optional))
         for rel, content in core.skill_files(skill, target).items():
             key = rel[len(prefix):] if rel.startswith(prefix) else rel
             files[key] = content
         install.append(name)
-    return install, skipped, files
+    return install, skipped, files, reduced
 
 
 def read_manifest(dest):
@@ -214,7 +240,7 @@ def cmd_install(args, skills, cwd, home):
     dest = resolve(target, args.scope, args.dir, cwd, home)
 
     selected = select_entries(skills, args.entry)
-    install, skipped, files = plan(selected, target, include_all=args.all)
+    install, skipped, files, reduced = plan(selected, target, include_all=args.all)
     manifest = read_manifest(dest)
     taken = collisions(dest, install, manifest)
 
@@ -233,6 +259,8 @@ def cmd_install(args, skills, cwd, home):
         for rel in sorted(files):
             print(f"  write {dest / rel}")
         print(f"  write {dest / MANIFEST}")
+        for name, missing in reduced:
+            print(reduced_note(name, missing))
         print("no files written: this was a dry run")
         return 0
 
@@ -247,6 +275,8 @@ def cmd_install(args, skills, cwd, home):
     for name in install:
         print(f"  {name}")
     print(f"{len(written)} files written, manifest at {dest / MANIFEST}")
+    for name, missing in reduced:
+        print(reduced_note(name, missing))
     print("sigilpack did not touch host settings, AGENTS.md, CLAUDE.md or any file outside that directory")
     return 0
 
@@ -327,13 +357,16 @@ def cmd_doctor(args, skills, cwd, home):
     for skill in skills:
         contract = skill["contract"]
         name = contract["name"]
-        packages, binaries = probe_runtime(contract)
+        packages, binaries, optional = probe_runtime(contract)
         if packages or binaries:
             problems += 1
             note = reason(contract, packages, binaries)
             hint = install_hint(packages)
             if hint:
                 note += f"; {hint}"
+        elif optional:
+            note = ("missing optional " + ", ".join(optional) +
+                    "; runs in a reduced form, and install does not skip it")
         else:
             rt = contract.get("runtime") or {}
             note = ("declared requirements present" if (rt.get("packages") or rt.get("system"))
@@ -349,20 +382,24 @@ def cmd_doctor(args, skills, cwd, home):
         if not manifest:
             continue
         installed = sorted((manifest.get("entries") or {}))
-        broken = []
+        broken, reduced = [], []
         for name in installed:
             match = next((s for s in skills if s["contract"]["name"] == name), None)
             if not match:
                 continue
-            packages, binaries = probe_runtime(match["contract"])
+            packages, binaries, optional = probe_runtime(match["contract"])
             if packages or binaries:
                 broken.append(f"{name} ({reason(match['contract'], packages, binaries)})")
+            elif optional:
+                reduced.append(f"{name} ({', '.join(optional)})")
         print("")
         print(f"installed in {dest}: {len(installed)} entries")
         if broken:
             print("  cannot run here now: " + "; ".join(broken))
         else:
             print("  every installed entry can run here")
+        if reduced:
+            print("  reduced here now, missing an optional dependency: " + "; ".join(reduced))
 
     print("")
     print("what sigilpack will touch: only <install path>/<entry>/ and the manifest beside it")
