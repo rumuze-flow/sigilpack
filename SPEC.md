@@ -45,6 +45,19 @@ The format the ecosystem ships has no place to say what a skill needs to run. Th
 
 `packages` may be empty. The key may not be missing. The emitter writes a summary into `compatibility`, which is the one portable frontmatter field meant for this, and the full block into the metadata map and the sidecar.
 
+### required and optional dependencies
+
+Everything under `packages` and `system` is required: without it the entry cannot do its job, so `install` skips the entry and prints the `pip install` line, and `doctor` puts it in the no column and exits 1. An entry that still works, in a reduced form, without something declares that thing under `optional`, with the same two keys:
+
+```json
+"optional": {
+  "packages": [],
+  "system": ["poppler-utils (pdftoppm), OCR path only", "tesseract, OCR path only"]
+}
+```
+
+An optional dependency never stops anything. `install` installs the entry and prints one `note` line naming what is missing and that the entry runs without it; `doctor` keeps the entry in the yes column, spells out the reduced form, and still exits 0. Skipping the whole entry because an extra is absent hides the most useful thing in the library from a machine that could run most of it, which is the opposite of what this format is for. `notes` must say what the reduced form cannot do, because that line is where a reader learns the cost.
+
 ### what a tool does when it cannot run
 
 A script named in `exec` is run by a model that cannot read a traceback, so the script carries the contract:

@@ -50,6 +50,8 @@ Detection looks for `CLAUDE.md` and `.claude/` (claude-code), `AGENTS.md` and `.
 
 An entry whose declared `runtime.packages` or `runtime.system` is not present here is skipped, and the reason is printed with the `pip install` line. `--all` installs it anyway. If every selected entry is skipped, nothing is written and the command exits 1, naming what each one is missing.
 
+A dependency the entry declares under `runtime.optional` never skips anything. The entry is installed and one `note` line names what is missing and what still works, so an entry that can do most of its job without an extra stays available instead of disappearing.
+
 The manifest `.sigilpack-install.json` at the install root records the tool version, the target, the scope, the time, and every file written per entry. `uninstall` reads it.
 
 `antigravity` has no documented user-scope path, because its load path is a plugin's `skills/` directory inside a workspace. Asking for `--scope user` there is a usage error that says so.
@@ -75,8 +77,8 @@ What it checks, line by line:
 1. The Python version and the interpreter path running it.
 2. The sigilpack version and the tree it resolved: a checkout, `SIGILPACK_ROOT`, or the copy inside the installed package.
 3. The host it detected from the working directory, and the install path for the project scope and the user scope.
-4. For every entry, the declared `runtime.packages` (imported by name) and `runtime.system` (looked up on `PATH`), and therefore whether it can run here, with the missing list and the `pip install` line.
-5. For the detected host, whether anything is installed and whether every installed entry still runs.
+4. For every entry, the declared `runtime.packages` (imported by name) and `runtime.system` (looked up on `PATH`), and therefore whether it can run here, with the missing list and the `pip install` line. A missing `runtime.optional` dependency does not change the answer: the entry stays a yes, and the note says which reduced form it runs in.
+5. For the detected host, whether anything is installed, whether every installed entry still runs, and which installed entries are running reduced because an optional dependency is absent.
 6. What the tool will touch, and what it will not: host settings, `AGENTS.md`, `CLAUDE.md`, plugin manifests, anything else.
 
 Exit 0 when every entry can run here, 1 when one cannot, 2 on a usage error.
