@@ -71,3 +71,19 @@ jobs:
           /tmp/installed/bin/sigilpack doctor > /dev/null || true
       - name: every skill and plugin check passes
         run: sigilpack test
+
+  site:
+    # The website is generated from the tags and the tree. A change that breaks
+    # it should fail here, not after it is deployed.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: the site build's only dependency
+        run: python3 -m pip install -r site/requirements.txt
+      - name: build the site and check the output
+        run: python3 site/build.py --out _site --check
