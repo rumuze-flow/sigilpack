@@ -30,8 +30,11 @@ jobs:
           [ "$code" = "77" ] || { echo "expected exit 77 without a key, got $code"; exit 1; }
       - name: both examples run end to end
         run: bash examples/run.sh
-      - name: the packages the entries declare, so doctor's promise is tested here
-        run: pip install "pypdf>=4.0" "pdfplumber>=0.11" "reportlab>=4.0"
+      - name: what the entries declare, so doctor's promise is tested here
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils tesseract-ocr
+          pip install "pypdf>=4.0" "pdfplumber>=0.11" "reportlab>=4.0"
       - name: every tool fails the way it says it fails
         run: python3 -m unittest discover -s tests -v
       - name: the package installs and the console script runs

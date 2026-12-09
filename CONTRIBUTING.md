@@ -101,7 +101,7 @@ Every push runs `.github/workflows/validate.yml`:
 4. `python3 -m sigilpack measure --check`, the numbers page matches the tree.
 5. `python3 -m sigilpack bench plan`, the task set covers every entry.
 6. The bench exits 77 and names the variable when no API key is set, so a pass rate cannot be invented.
-7. The packages the entries declare are installed first, so `doctor`'s promise that it names everything that cannot run is tested here and not skipped.
+7. The packages and the system binaries the entries declare are installed first (`pypdf`, `pdfplumber`, `reportlab`, `poppler-utils`, `tesseract-ocr`), so `doctor`'s promise that it names everything that cannot run is tested here and not skipped.
 8. `python3 -m unittest discover -s tests`, every tool fails the way it says it fails.
 9. `bash examples/run.sh`, both examples end to end against a scratch tree.
 10. `pip install -e .`, then the console script runs `version`, `validate`, `measure --check` and `list`.
