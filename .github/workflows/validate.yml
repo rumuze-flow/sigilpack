@@ -1,0 +1,66 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: source, plugin layer and every target
+        run: python3 tools/validate.py
+      - name: dist is not stale
+        run: python3 tools/emit.py --check
+      - name: every study run record is complete
+        run: python3 tools/check_run_record.py runs/
+      - name: the numbers page matches the tree
+        run: python3 -m sigilpack measure --check
+      - name: the task set covers every entry
+        run: python3 -m sigilpack bench plan
+      - name: the bench refuses to invent a number without a key
+        run: |
+          set +e
+          env -u ANTHROPIC_API_KEY -u OPENAI_API_KEY python3 -m sigilpack bench run --limit 1
+          code=$?
+          [ "$code" = "77" ] || { echo "expected exit 77 without a key, got $code"; exit 1; }
+      - name: both examples run end to end
+        run: bash examples/run.sh
+      - name: every tool fails the way it says it fails
+        run: python3 -m unittest discover -s tests -v
+      - name: the package installs and the console script runs
+        run: |
+          pip install -e .
+          sigilpack version
+          sigilpack validate
+          sigilpack measure --check
+          sigilpack list
+      - name: a wheel builds, carries the version and the entries, and works from an install
+        run: |
+          python3 -m pip wheel . -w build --no-deps
+          wheel=$(ls build/sigilpack-*.whl)
+          version=$(python3 -c "from sigilpack import core; print(core.VERSION)")
+          case "$wheel" in
+            "build/sigilpack-$version-py3-none-any.whl") ;;
+            *) echo "wheel name does not carry version $version: $wheel"; exit 1 ;;
+          esac
+          python3 -c "import sys, zipfile; names = zipfile.ZipFile('$wheel').namelist(); sys.exit(0 if 'sigilpack/tree/project.json' in names else 1)" \
+            || { echo "the wheel does not ship the skill tree"; exit 1; }
+          python3 -m venv /tmp/installed
+          /tmp/installed/bin/pip install -q "$wheel"
+          /tmp/installed/bin/sigilpack list | grep -q pdf-documents
+          mkdir -p /tmp/host/.claude
+          cd /tmp/host
+          /tmp/installed/bin/sigilpack install --dry-run | grep -q "would install"
+          set +e
+          out=$(/tmp/installed/bin/sigilpack emit 2>&1); code=$?
+          set -e
+          [ "$code" = "2" ] || { echo "expected exit 2 from emit without a checkout, got $code: $out"; exit 1; }
+          case "$out" in *Traceback*) echo "traceback from emit: $out"; exit 1 ;; esac
+          /tmp/installed/bin/sigilpack doctor > /dev/null || true
+      - name: every skill and plugin check passes
+        run: sigilpack test

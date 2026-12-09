@@ -1,0 +1,36 @@
+name: Feature request
+description: A change to the tool, the format, or an entry.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you were trying to do, and where it stopped. A feature request that names the problem is easier to accept than one that names a solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would change
+      description: The smallest change that fixes the problem. If it touches the source format, say what happens to existing entries.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI
+        - source format (SPEC.md)
+        - an entry
+        - a plugin
+        - docs
+        - the release or packaging
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: The rules this repository holds itself to
+      options:
+        - label: The proposal does not add a claim the repository cannot back with a measurement or a source.
+          required: true

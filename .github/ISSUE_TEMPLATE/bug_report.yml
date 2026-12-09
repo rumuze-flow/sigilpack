@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in the tool, an entry, or the emitted output is wrong.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before you write: `sigilpack doctor` answers most "it does not work here" reports, and its output is the fastest thing to paste. Do not paste secrets, tokens or private paths.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The command you ran, and what it printed. Paste the output, not a summary of it.
+      placeholder: |
+        $ sigilpack install
+        error: ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: One or two lines. If the docs say it should behave differently, quote the doc and the line.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: sigilpack version
+      description: The output of `sigilpack version`.
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version and host
+      description: The output of `python3 --version`, and which host you were installing for (claude-code, codex, gemini-cli, antigravity, agents).
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I read `docs/cli.md` for the command's exit codes.
+          required: true
+        - label: This report contains no token, credential or private path.
+          required: true

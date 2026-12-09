@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/rumuze-flow/sigilpack/security/advisories/new
+    about: Report a vulnerability privately. Do not open a public issue for it.
+  - name: How to report a problem
+    url: https://github.com/rumuze-flow/sigilpack/blob/main/SECURITY.md
+    about: What to include, and what the permission model does and does not guarantee.
