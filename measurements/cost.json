@@ -384,8 +384,8 @@
         "bytes": 217
       },
       "body": {
-        "bytes": 4734,
-        "chars": 4714,
+        "bytes": 4369,
+        "chars": 4349,
         "lines": 42
       },
       "references": [
@@ -397,8 +397,8 @@
         }
       ],
       "reference_chars_total": 3444,
-      "cost_body_only": 4931,
-      "cost_with_all_references": 8375,
+      "cost_body_only": 4566,
+      "cost_with_all_references": 8010,
       "round_trips": {
         "procedure_steps": 9,
         "commands_named": 0,
@@ -915,8 +915,8 @@
           "bytes": 217
         },
         "body": {
-          "bytes": 4734,
-          "chars": 4714,
+          "bytes": 4369,
+          "chars": 4349,
           "lines": 42
         },
         "references": [
@@ -928,8 +928,8 @@
           }
         ],
         "reference_chars_total": 3444,
-        "cost_body_only": 4931,
-        "cost_with_all_references": 8375,
+        "cost_body_only": 4566,
+        "cost_with_all_references": 8010,
         "round_trips": {
           "procedure_steps": 9,
           "commands_named": 0,
@@ -940,9 +940,9 @@
         "measurement_status": "unmeasured",
         "emitted": {
           "target": "claude-code",
-          "skill_md_chars": 5536,
+          "skill_md_chars": 5171,
           "frontmatter_chars": 816,
-          "body_chars": 4720,
+          "body_chars": 4355,
           "permissions_md_chars": 777,
           "sidecar_chars": 1433
         }
@@ -1461,8 +1461,8 @@
           "bytes": 217
         },
         "body": {
-          "bytes": 4734,
-          "chars": 4714,
+          "bytes": 4369,
+          "chars": 4349,
           "lines": 42
         },
         "references": [
@@ -1474,8 +1474,8 @@
           }
         ],
         "reference_chars_total": 3444,
-        "cost_body_only": 4931,
-        "cost_with_all_references": 8375,
+        "cost_body_only": 4566,
+        "cost_with_all_references": 8010,
         "round_trips": {
           "procedure_steps": 9,
           "commands_named": 0,
@@ -1486,9 +1486,9 @@
         "measurement_status": "unmeasured",
         "emitted": {
           "target": "codex",
-          "skill_md_chars": 5530,
+          "skill_md_chars": 5165,
           "frontmatter_chars": 810,
-          "body_chars": 4720,
+          "body_chars": 4355,
           "permissions_md_chars": 777,
           "sidecar_chars": 1427
         }
@@ -2007,8 +2007,8 @@
           "bytes": 217
         },
         "body": {
-          "bytes": 4734,
-          "chars": 4714,
+          "bytes": 4369,
+          "chars": 4349,
           "lines": 42
         },
         "references": [
@@ -2020,8 +2020,8 @@
           }
         ],
         "reference_chars_total": 3444,
-        "cost_body_only": 4931,
-        "cost_with_all_references": 8375,
+        "cost_body_only": 4566,
+        "cost_with_all_references": 8010,
         "round_trips": {
           "procedure_steps": 9,
           "commands_named": 0,
@@ -2032,9 +2032,9 @@
         "measurement_status": "unmeasured",
         "emitted": {
           "target": "antigravity",
-          "skill_md_chars": 5536,
+          "skill_md_chars": 5171,
           "frontmatter_chars": 816,
-          "body_chars": 4720,
+          "body_chars": 4355,
           "permissions_md_chars": 777,
           "sidecar_chars": 1433
         }
@@ -2553,8 +2553,8 @@
           "bytes": 217
         },
         "body": {
-          "bytes": 4734,
-          "chars": 4714,
+          "bytes": 4369,
+          "chars": 4349,
           "lines": 42
         },
         "references": [
@@ -2566,8 +2566,8 @@
           }
         ],
         "reference_chars_total": 3444,
-        "cost_body_only": 4931,
-        "cost_with_all_references": 8375,
+        "cost_body_only": 4566,
+        "cost_with_all_references": 8010,
         "round_trips": {
           "procedure_steps": 9,
           "commands_named": 0,
@@ -2578,9 +2578,9 @@
         "measurement_status": "unmeasured",
         "emitted": {
           "target": "gemini-cli",
-          "skill_md_chars": 5535,
+          "skill_md_chars": 5170,
           "frontmatter_chars": 815,
-          "body_chars": 4720,
+          "body_chars": 4355,
           "permissions_md_chars": 777,
           "sidecar_chars": 1432
         }
@@ -3099,8 +3099,8 @@
           "bytes": 217
         },
         "body": {
-          "bytes": 4734,
-          "chars": 4714,
+          "bytes": 4369,
+          "chars": 4349,
           "lines": 42
         },
         "references": [
@@ -3112,8 +3112,8 @@
           }
         ],
         "reference_chars_total": 3444,
-        "cost_body_only": 4931,
-        "cost_with_all_references": 8375,
+        "cost_body_only": 4566,
+        "cost_with_all_references": 8010,
         "round_trips": {
           "procedure_steps": 9,
           "commands_named": 0,
@@ -3124,9 +3124,9 @@
         "measurement_status": "unmeasured",
         "emitted": {
           "target": "agents",
-          "skill_md_chars": 5531,
+          "skill_md_chars": 5166,
           "frontmatter_chars": 811,
-          "body_chars": 4720,
+          "body_chars": 4355,
           "permissions_md_chars": 777,
           "sidecar_chars": 1428
         }

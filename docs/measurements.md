@@ -22,7 +22,7 @@ Units: characters of the emitted text, bytes on disk, lines. A token figure is c
 | `detection-logging` | 179 | 3875 | 39 | 4054 | 1014 | 1352 | 4054 | none | 8 | unmeasured |
 | `incident-response` | 183 | 4089 | 44 | 4272 | 1068 | 1424 | 7234 | `references/severity-and-evidence.md` 2962 | 9 | unmeasured |
 | `vuln-triage` | 196 | 4096 | 43 | 4292 | 1073 | 1431 | 4292 | none | 9 | unmeasured |
-| `ai-agent-security` | 217 | 4714 | 42 | 4931 | 1233 | 1644 | 8375 | `references/llm-and-agentic-map.md` 3444 | 10 | unmeasured |
+| `ai-agent-security` | 217 | 4349 | 42 | 4566 | 1142 | 1522 | 8010 | `references/llm-and-agentic-map.md` 3444 | 10 | unmeasured |
 | `secure-sdlc` | 291 | 3813 | 41 | 4104 | 1026 | 1368 | 6330 | `references/gates.md` 2226 | 8 | unmeasured |
 
 Round-trips are one turn per numbered procedure step, per command the body names, and per reference it opens. That is the procedure's own count, not a claim about what a model will do.
@@ -49,7 +49,7 @@ Characters of the artefact each host reads, per entry.
 | `detection-logging` | 4661 | 4655 | 4661 | 4660 | 4656 |
 | `incident-response` | 4877 | 4871 | 4877 | 4876 | 4872 |
 | `vuln-triage` | 4885 | 4879 | 4885 | 4884 | 4880 |
-| `ai-agent-security` | 5536 | 5530 | 5536 | 5535 | 5531 |
+| `ai-agent-security` | 5171 | 5165 | 5171 | 5170 | 5166 |
 | `secure-sdlc` | 4629 | 4623 | 4629 | 4628 | 4624 |
 
 ## Does the catalog survive truncation
