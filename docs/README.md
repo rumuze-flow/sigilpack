@@ -22,6 +22,7 @@ Everything in this repository that is prose, in the order a reader needs it. `si
 | [`security.md`](security.md) | what an entry declares, what we refuse to ship, the intake gate for a third-party skill, and what is not covered yet |
 | [`security-team.md`](security-team.md) | the twelve skills in `rumuze-sec-team`, the frameworks they are built from, and the mapping to the NICE workforce roles |
 | [`targets.md`](targets.md) | the five hosts, the paths they load from, the manifest we write, and the published limits that decide each shape |
+| [`verification.md`](verification.md) | per target, which document the format was checked against, what nobody has watched happen, and how to produce the transcript we could not |
 | [`decisions.md`](decisions.md) | the decisions that shaped the repo, with their dates, and which ones are still open |
 | [`releasing.md`](releasing.md) | the release checklist, what a release contains, and what it does not contain yet |
 

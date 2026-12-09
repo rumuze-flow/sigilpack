@@ -14,6 +14,15 @@ Made by [rumuze](https://rumuze.com). The tool is sigilpack; the brand is rumuze
 
 Fourteen entries (two core skills and a twelve-skill security pack) in one source format, a CLI that emits them for five hosts, a validator that checks the source, the plugin layer and every emitted artefact, and an installer that puts them where a host reads them. Every entry declares what it needs and what it may touch. Nothing claims a benefit it has not measured.
 
+## How far each target is verified
+
+No host has loaded one of these entries with us watching. The format is verified: every emitted file is
+checked field by field against the host's own documentation, read on the date recorded, and
+[`docs/verification.md`](docs/verification.md) says per target which document, what was checked, and what
+nobody has watched happen. If you have the host installed, that page ends with the steps to produce the
+transcript we could not; a transcript that shows the skill listed is not the same as one that shows it
+used.
+
 ## Install
 
 Python 3.10 or newer, no dependencies. From a checkout, with nothing to install:
