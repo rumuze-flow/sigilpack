@@ -103,6 +103,19 @@ def check_skill(skill, report, strict):
         report.check(isinstance(rt.get("packages"), list), scope, name, "runtime.packages must be a list")
         report.check(isinstance(rt.get("network"), bool), scope, name, "runtime.network must be true or false")
         report.check(len(str(rt.get("notes", ""))) >= 10, scope, name, "runtime.notes is too short to be useful")
+        report.check(isinstance(rt.get("system", []), list), scope, name, "runtime.system must be a list")
+        optional = rt.get("optional")
+        if optional is not None:
+            report.check(isinstance(optional, dict), scope, name, "runtime.optional must be an object")
+            if isinstance(optional, dict):
+                report.check(isinstance(optional.get("packages", []), list), scope, name,
+                             "runtime.optional.packages must be a list")
+                report.check(isinstance(optional.get("system", []), list), scope, name,
+                             "runtime.optional.system must be a list")
+                report.check(not (set(optional.get("packages") or []) & set(rt.get("packages") or [])),
+                             scope, name, "runtime.optional.packages repeats a required package")
+                report.check(not (set(optional.get("system") or []) & set(rt.get("system") or [])),
+                             scope, name, "runtime.optional.system repeats a required binary")
 
     perms = c.get("permissions")
     if not isinstance(perms, dict):
