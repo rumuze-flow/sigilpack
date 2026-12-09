@@ -24,11 +24,11 @@ cd sigilpack
 python3 -m sigilpack doctor
 ```
 
-`pip install sigilpack` becomes the one-line path once the 0.1.0 upload to PyPI lands. The release is tagged, its artefacts are attached to the release page, and the wheel is built and checked in CI; the upload itself needs an owner token and has not happened yet. Until then: `pip install -e .` from a checkout gives you the `sigilpack` command, and the package carries the entries, so an installed copy needs no tree.
+0.1.0 is on PyPI, so `pip install sigilpack` is the whole install. The package carries the entries, so an installed copy needs no tree. From a checkout instead, `pip install -e .` gives you the same command with the source beside it. Every release is published by a tag push through PyPI Trusted Publishing, with no token stored anywhere.
 
 ## Quickstart
 
-Get the `sigilpack` command first: `pip install -e .` in the checkout you just cloned (or `pip install sigilpack` once 0.1.0 is on PyPI). Then, in the project you want the skills in:
+Get the `sigilpack` command first: `pip install sigilpack`, or `pip install -e .` in a checkout. Then, in the project you want the skills in:
 
 ```bash
 cd ~/my-project                 # a project that already uses Claude Code, Codex, Gemini CLI, Antigravity or AGENTS.md
